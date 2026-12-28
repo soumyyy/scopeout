@@ -1,0 +1,174 @@
+{
+  "app": "QuickBooks Online (Intuit)",
+  "slug": "quickbooks",
+  "checkedOn": "2026-12-28",
+  "facts": [
+    {
+      "topic": "account_needed",
+      "claim": "Developers must create an Intuit Developer Portal account with basic company information and a workspace name, which automatically provisions a sandbox company.",
+      "quote": "Go to the Intuit Developer Portal and create a developer account. You’ll be asked to enter some basic company information and a name for your workspace.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/start-developing-your-app",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "app_creation",
+      "claim": "Each app gets two separate OAuth credential sets: Development keys that work only with sandbox companies and Production keys that work only with live QuickBooks Online companies.",
+      "quote": "Each app has two sets of credentials: one for live production code and another for sandbox and testing environments.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/get-client-id-and-client-secret",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "test_limits",
+      "claim": "With no prior approval, developers can test immediately using up to 10 region-specific sandbox companies that remain active for two years.",
+      "quote": "You can create up to 10 sandbox companies. They’re valid and active for two years.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes/manage-your-sandboxes",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Unlocking production OAuth credentials requires completing and getting approval on the App Assessment Questionnaire, even for private or unlisted apps.",
+      "quote": "Note: The client ID and client secret will be accessible only after completing the Production Key questionnaire and its approval.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/get-client-id-and-client-secret",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_materials",
+      "claim": "Before receiving production credentials, developers must fill out Production App Details including EULA and Privacy Policy URLs, host domain, launch/disconnect/connect URLs, regulated-industry disclosures, and the App Assessment Questionnaire.",
+      "quote": "In the next section, enter the URLs for your End User License Agreement and Privacy Policy. In the next, add your app’s host domain, launch URL, disconnect URL, and connect/reconnect URL.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "marketplace",
+      "claim": "Once production keys are approved, developers can share their app privately without a marketplace review, whereas listing publicly on the QuickBooks App Store requires passing technical, security, and marketing reviews.",
+      "quote": "Remember, if you don’t want to list your app to the QuickBooks App Store, you’re free to market your app privately and skip the review.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "marketplace",
+      "claim": "Listing an app on the Intuit App Marketplace now requires a paid Silver, Gold, or Platinum subscription rather than the free Builder tier.",
+      "quote": "If you’re currently listed on the Intuit App Marketplace but you are a Builder partner, your app listing will temporarily remain in place, but is subject to removal from the Intuit App Marketplace. To avoid a delisting, you must subscribe to Silver.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq",
+      "official": true,
+      "pageDate": "2026-10-29"
+    },
+    {
+      "topic": "review_wait",
+      "claim": "For QuickBooks App Store listings, Intuit states a typical response time of 10 business days for the technical review after initial consultation.",
+      "quote": "Note: Following the initial consultation, once you confirm you’re ready to proceed, typical response time for the technical review is 10 business days.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/technical-requirements",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_wait",
+      "claim": "For QuickBooks App Store listings, Intuit states a typical response time of up to 30 business days from scan start for the security review.",
+      "quote": "Note: Following completion of the technical review and setup, typical response time for the security review is up to 30 business days from the start of the scan.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/security-requirements",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_wait",
+      "claim": "For QuickBooks App Store listings, Intuit states a typical response time of 5 business days for the marketing review after security review approval.",
+      "quote": "Note: Following approval of the security review, typical response time for the marketing review is 5 business days. Timelines may vary based on issues found during the review process.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/marketing-requirements",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "security_assessment",
+      "claim": "Apps listed on the QuickBooks App Store and any production app with over 500 connections undergo an annual security and technical review by Intuit.",
+      "quote": "All apps list on the app store, and any app with over 500 connections, will be reviewed by Intuit on an annual basis, or more frequently at Intuit’s discretion, to ensure they continue to meet our required technical and security standards.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/security-requirements",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "Intuit launched the four-tier Intuit App Partner Program in the US on July 28, 2025, expanded it to the UK, Australia, and Canada (excluding Quebec) on November 3, 2025, and began metering CorePlus API calls on November 3, 2025.",
+      "quote": "The program launched in the US on July 28, 2025. On November 3, 2025 we expanded the Intuit App Partner Program to our partners in the United Kingdom, Australia, and Canada (excluding Quebec).",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq",
+      "official": true,
+      "pageDate": "2026-10-29"
+    },
+    {
+      "topic": "cost",
+      "claim": "All apps are automatically enrolled in the free Builder tier ($0/month), which includes uncapped Core (data-in) calls and 500,000 CorePlus (data-out) API calls per workspace per month before additional CorePlus calls are blocked with HTTP 429.",
+      "quote": "Apps that are in the Builder tier of the Intuit App Partner Program have an included limit of 500,000 CorePlus API calls per workspace per month. API calls beyond that limit will be throttled and an HTTP 429 error will be returned.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/learn/limits-and-throttles",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "cost",
+      "claim": "Paid partner tiers charge monthly workspace fees in USD (Silver $300 with 1M CorePlus credits, Gold $1,700 with 10M credits and 500 min active connections, Platinum $4,500 with 75M credits and 3,000 min active connections) plus variable CorePlus overage fees from $3.50 down to $0.25 per 1,000 calls.",
+      "quote": "The Builder Tier includes 500,000 CorePlus API Credits per month. Any CorePlus API calls made above the included monthly Credit will be blocked. For partners looking to expand their usage, additional CorePlus API calls can be unlocked by subscribing to the Silver Tier. The Silver Tier provides 1 million CorePlus API Credits.",
+      "url": "https://static.developer.intuit.com/resources/Intuit_App_Partner_Program_Guide.pdf",
+      "official": true,
+      "pageDate": "2026-03"
+    },
+    {
+      "topic": "cost",
+      "claim": "Core (data-in) API calls, OAuth endpoints, sandbox calls, Payments API, Desktop API, and Workforce API are not metered for variable API fees, though paid-tier monthly program fees still apply.",
+      "quote": "Core API calls cover most data-in operations such as creating or updating invoices, bills, customers, vendors, etc. Core API calls are unmetered and uncharged. CorePlus API calls over most data-out operations such as reading accounts, querying company information, and fetching reports.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq",
+      "official": true,
+      "pageDate": "2026-10-29"
+    },
+    {
+      "topic": "redirect_uri",
+      "claim": "OAuth redirect URIs must use HTTPS with TLS (IP addresses are disallowed), must have no query parameters, and authorization requests require a state/CSRF token.",
+      "quote": "Important: HTTP redirect URIs must be protected with TLS security. The Intuit OAuth 2.0 Server can only redirect to URIs beginning with https. IP addresses aren’t allowed.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/faq",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "token_lifetime",
+      "claim": "Access tokens are valid for 60 minutes, while refresh tokens expire after 100 days of inactivity with a 5-year hard limit and rotate their value every 24 hours.",
+      "quote": "Refresh tokens are valid for 100 days. This expiry date is rolling and gets extended each time it’s used to refresh an access token.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/faq",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "rate_limits",
+      "claim": "QuickBooks Online REST API enforces 500 requests per minute per realm ID, 10 requests per second per realm ID and app, and 40 batch requests per minute per realm ID and app.",
+      "quote": "500 requests per minute per realm ID. 10 requests per second, per realm ID and app.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/learn/limits-and-throttles",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "contact_route",
+      "claim": "Builder tier developers only get documentation and community forums for support, while opening support tickets requires subscribing to Silver tier or higher.",
+      "quote": "For partners in the Builder Tier, Developer documentation and the community forums are available as support options on the Developer Platform. In the Silver and above Tiers, whenever you need help, simply submit a support ticket by opening a case.",
+      "url": "https://static.developer.intuit.com/resources/Intuit_App_Partner_Program_Guide.pdf",
+      "official": true,
+      "pageDate": "2026-03"
+    }
+  ],
+  "endpoints": {
+    "authorize": "https://appcenter.intuit.com/connect/oauth2",
+    "token": "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer",
+    "developerConsole": "https://developer.intuit.com/",
+    "discovery": "https://developer.api.intuit.com/.well-known/openid_configuration"
+  },
+  "couldNotVerify": [
+    "Official stated turnaround time for reviewing the App Assessment Questionnaire to unlock production keys for a private/unlisted app (official Intuit documentation does not state a wait time; only community forum posts cite estimates).",
+    "Whether QuickBooks Online OAuth 2.0 supports PKCE (the official OAuth 2.0 guide does not document code_challenge or PKCE parameters, and the live OpenID Connect discovery document omits code_challenge_methods_supported).",
+    "Whether any maximum customer-connection cap applies to an approved private/unlisted app staying on the free Builder tier beyond the 500,000 CorePlus calls/month workspace cap and the >500 connections trigger for annual security reviews."
+  ],
+  "conflicts": [
+    "Marketplace listing tier eligibility: https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store states that after publishing you can list your app on the QuickBooks App Store without mentioning a paid tier, whereas https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq and https://static.developer.intuit.com/resources/Intuit_App_Partner_Program_Guide.pdf state that Marketplace listing requires Silver tier (US$300/month) or higher and Builder tier listings are subject to removal.",
+    "Annual security review scope: https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/platform-requirements states that all apps on the platform undergo an annual security review, whereas https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/security-requirements states that all apps listed on the App Store and any app with over 500 connections are reviewed annually."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "_about": "Where the person running the check changed or overruled what the auditing agent proposed in audit-2.json.",
+ "linear|Agent distribution": {
+  "result": "open",
+  "why": "Linear's settings let any app go public. Its page for agents says to submit to the directory. Neither says which wins, so the wait stays at none and the question is raised instead.",
+  "drop": [
+   "draft.routes.0.stages.2.wait_days_min",
+   "draft.routes.0.stages.2.wait_days_max",
+   "draft.routes.0.stages.2.wait_basis",
+   "draft.steps.6.title"
+  ],
+  "set": {
+   "draft.headline": "Any workspace can install a public app with no review, but Linear asks agents to be listed.",
+   "draft.summary": "Building an OAuth app in Linear is free, and switching it to public lets other workspaces install it with no review. Linear's page for agents also tells developers to submit to the Integration Directory, which has no published review time. If you are shipping an agent, ask Linear whether listing is required before you promise a date.",
+   "draft.steps.5.detail": "Open your OAuth app settings in Linear and change distribution from private to public so other workspaces can install it. If your app is an agent, first ask integrations@linear.app whether it must be in the directory."
+  }
+ },
+ "slack|Review timing": {
+  "skip": true,
+  "why": "Overruled. Adding Slack's two stated maximums is a fair planning figure, and the guide already says it covers one round of review.",
+  "set": {
+   "draft.headline": "Get 10 active workspaces first, then allow up to 12 weeks for Slack's review."
+  }
+ },
+ "quickbooks|Listing duration": {
+  "why": "Kept as a range, but labelled as our estimate, since Intuit gives a time for each part and no total.",
+  "set": {
+   "draft.routes.0.stages.3.wait_days_min": 21,
+   "draft.routes.0.stages.3.wait_days_max": 66,
+   "draft.routes.0.stages.3.wait_basis": "estimate"
+  }
+ },
+ "xero|Upgrade timing": {
+  "why": "Headline reworded.",
+  "set": {
+   "draft.headline": "Pilot with up to 50 organisations on Core. Going further needs 10 connected and certification."
+  }
+ },
+ "gmail|CASA trigger": {
+  "why": "Headline reworded.",
+  "set": {
+   "draft.headline": "About 6 weeks to read Gmail, plus a paid security assessment if your servers handle mail."
+  }
+ }
+}

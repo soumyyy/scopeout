@@ -1,0 +1,143 @@
+{
+  "app": "Linear",
+  "slug": "linear",
+  "checkedOn": "2026-12-28",
+  "facts": [
+    {
+      "topic": "account_needed",
+      "claim": "Creating a Linear OAuth2 application requires a Linear workspace (the Free plan costs $0 and includes API and webhook access), and Linear strongly recommends creating a dedicated workspace so all workspace admins can manage the app.",
+      "quote": "It is highly recommended you create a workspace for the purpose of managing the OAuth2 Application, as each admin user will have access.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "app_creation",
+      "claim": "Linear OAuth apps default to private (single workspace) and can be set to public (distribution=public) so any other workspace can install them without a mandatory upfront Linear review; app names must be 2-80 characters and cannot contain 'Linear' or URLs.",
+      "quote": "Whether the app should be available only in the current workspace or installable by other workspaces.",
+      "url": "https://linear.app/developers/oauth-app-manifests",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "redirect_uri",
+      "claim": "OAuth apps must register between 1 and 32 unique absolute HTTP or HTTPS redirect URIs, and the token exchange request must send the exact same redirect_uri used during authorization.",
+      "quote": "A redirect URI registered for the OAuth app. Repeat this parameter to provide multiple values.",
+      "url": "https://linear.app/developers/oauth-app-manifests",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "scopes",
+      "claim": "Linear uses comma-separated scopes including read (always present), write, issues:create, comments:create, timeSchedule:write, admin (user actor only), oauth:create, and app-actor-only scopes such as app:mentionable, app:assignable, customer:read/write, initiative:read/write, and customView:read.",
+      "quote": "App actor only. Allows users to delegate issues to the app. It does not enable ordinary issue assignment.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "app_creation",
+      "claim": "AI agents install into a workspace using actor=app in the OAuth authorization URL, which requires workspace admin permissions to install, disallows the admin scope, and creates a dedicated app user that does not count as a billable seat.",
+      "quote": "To install your agent into a Linear workspace in the OAuth authorization url add the actor=app parameter to switch to an app installation rather than requesting authentication as the installing user. Because this will be installed with a workspace scope admin permissions are required to complete the installation.",
+      "url": "https://linear.app/developers/agents",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "pkce",
+      "claim": "Linear supports PKCE on /oauth/authorize and /oauth/token, allowing public clients using PKCE to omit client_secret when exchanging codes and refreshing tokens.",
+      "quote": "If your access token was generated using PKCE, you can simply pass client_id as a parameter.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "token_lifetime",
+      "claim": "Authorization-code access tokens expire in 24 hours (expires_in: 86399) and each refresh token expires 30 days after issuance, rotating to a new 30-day refresh token on refresh (with a 30-minute lost-response retry window); client-credentials tokens last 30 days without refresh tokens.",
+      "quote": "Each refresh token expires 30 days after issuance. A successful refresh returns a new access token and refresh token, with a new 30-day refresh-token lifetime. API requests do not extend either lifetime.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "On April 1, 2026, Linear migrated all OAuth2 applications to its mandatory refresh token system, ending legacy non-expiring OAuth tokens.",
+      "quote": "All OAuth2 applications were migrated to the new refresh token system on April 1, 2026.",
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "On September 3, 2026, Linear launched Third-party app approvals on all paid plans so workspace admins (or Enterprise owners) can require per-workspace approval before members install third-party apps or agents.",
+      "quote": "Third-party app approvals are now available on paid Linear plans, allowing admins to review and approve apps before they’re installed.",
+      "url": "https://linear.app/changelog",
+      "official": true,
+      "pageDate": "2026-09-03"
+    },
+    {
+      "topic": "cost",
+      "claim": "Developing OAuth apps and AI agents in Linear has no platform fee, Linear's Free plan ($0) includes API and webhook access, and agents installed in customer workspaces do not count as billable users.",
+      "quote": "It does not cost anything to develop agents in Linear. To make your agent available to other workspaces, submit your agent to Linear's integration directory.",
+      "url": "https://linear.app/developers/agents",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "marketplace",
+      "claim": "Linear's Integration Directory accepts community-useful integrations built by formal companies and generally rejects scripts, low-effort/vibe-coded apps, and hobbyist projects.",
+      "quote": "We'll accept integrations that we think are useful to the community and are built by formal companies. We generally do not accept scripts, low-effort/vibe coded or apps built by hobbyists, but feel free to reach out to integrations@linear.app if you think it should be included.",
+      "url": "https://linear.app/docs/integration-directory",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_materials",
+      "claim": "Submitting to Linear's Integration Directory requires filling out Linear's Google Form and providing a 320x320 color icon, a 320x320 monochrome white icon, and 1 to 3 showcase images (1600x1000) to integrations@linear.app.",
+      "quote": "Defer away from simple screenshots of your app, and design it to best represent your integrations functionality.",
+      "url": "https://linear.app/docs/integration-directory",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Customer workspaces on any paid Linear plan can turn on Third-Party App Approvals, blocking member installs of any third-party OAuth app until a workspace admin (or Enterprise workspace owner) approves the request.",
+      "quote": "When a workspace member tries to install a third-party app, Linear will display a screen which allows the member to request approval and optionally include a reason for their request.",
+      "url": "https://linear.app/docs/third-party-application-approvals",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "rate_limits",
+      "claim": "OAuth apps get standard limits of 5,000 requests/hour and 2,000,000 complexity points/hour per user or app user (10,000 max complexity per single query), multiplied by the workspace plan (2x Business, 5x Enterprise) plus dynamic increases for actor=app apps based on paid seats.",
+      "quote": "In addition to the plan multipliers, we dynamically increase rate limits further for workspace level OAuth apps using Actor Authorization based on number of paid users in that workspace.",
+      "url": "https://linear.app/developers/rate-limiting",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "contact_route",
+      "claim": "Integration Directory submissions, updates, and delisting requests are handled via integrations@linear.app, and developer API questions are supported in Linear's community Slack #api channel.",
+      "quote": "If you require any changes to your listing such as copy, image updates or removing your listing if you no longer provide your service, you can contact integrations@linear.app with the updates required.",
+      "url": "https://linear.app/docs/integration-directory",
+      "official": true,
+      "pageDate": null
+    }
+  ],
+  "endpoints": {
+    "authorize": "https://linear.app/oauth/authorize",
+    "token": "https://api.linear.app/oauth/token",
+    "developerConsole": "https://linear.app/settings/api/applications/new",
+    "discovery": "https://api.linear.app/.well-known/oauth-authorization-server"
+  },
+  "couldNotVerify": [
+    "Stated review wait time for Linear Integration Directory submissions: neither linear.app/docs/integration-directory nor linear.app/developers/agents publishes an expected review duration.",
+    "Any user or workspace cap on public OAuth apps outside Linear's Integration Directory: official Linear docs state no cap on the number of workspaces or users that can authorize a public OAuth app.",
+    "Any required security assessment (such as CASA or third-party penetration test) or listing fee for public OAuth apps or Integration Directory listings: official docs mention none.",
+    "Whether non-localhost production redirect URIs are strictly required to use HTTPS: linear.app/developers/oauth-app-manifests states 'Format: absolute HTTP or HTTPS URL' for oauth.redirect_uris (unlike webhook.url, which explicitly requires https://)."
+  ],
+  "conflicts": [
+    "PKCE code_challenge_method support: https://linear.app/developers/oauth-2-0-authentication states code_challenge_method is 'Either plain or S256', whereas https://api.linear.app/.well-known/oauth-authorization-server reports '\"code_challenge_methods_supported\":[\"S256\"]' only (omitting plain).",
+    "Public distribution vs. Integration Directory requirement for agents: https://linear.app/developers/oauth-app-manifests documents setting distribution to 'public' so an OAuth app is 'installable by other workspaces' without mentioning directory approval, whereas https://linear.app/developers/agents states 'To make your agent available to other workspaces, submit your agent to Linear's integration directory' without clarifying whether directory review is a technical gate or only for discovery."
+  ]
+}

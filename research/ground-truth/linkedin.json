@@ -1,0 +1,175 @@
+{
+  "app": "LinkedIn",
+  "slug": "linkedin",
+  "checkedOn": "2026-12-28",
+  "facts": [
+    {
+      "topic": "account_needed",
+      "claim": "Developers must log in to the LinkedIn Developer Portal with a LinkedIn account, have a LinkedIn Company Page, and create a developer application in My Apps.",
+      "quote": "To access LinkedIn APIs, log in to the LinkedIn Developer Portal with your LinkedIn credentials and create an application. Within the LinkedIn Developer Portal: Navigate to the My Apps section.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "official": true,
+      "pageDate": "2026-05-18"
+    },
+    {
+      "topic": "app_creation",
+      "claim": "Associating and verifying the developer app via a super admin of the organization's LinkedIn Company Page is a prerequisite for applying to LinkedIn API products.",
+      "quote": "Company Page Verification: Company page verification is one of the prerequisites for a developer application applying for access to a product.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide",
+      "official": true,
+      "pageDate": "2026-04-28"
+    },
+    {
+      "topic": "scopes",
+      "claim": "Only Open Permissions are self-serve and immediately available without special approval: Sign In with LinkedIn using OpenID Connect (openid, profile, email) and Share on LinkedIn (w_member_social for personal profiles).",
+      "quote": "Most permissions and partner programs require explicit approval from LinkedIn. Open Permissions are the only permissions that are available to all developers without special approval.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "official": true,
+      "pageDate": "2025-06-24"
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Accessing partner-gated products—including Community Management API (company pages and analytics), Advertising API, Lead Sync, Conversions, Sales Navigator (SNAP), Learning, and Talent—requires explicit LinkedIn application review and approval.",
+      "quote": "Different business lines have different requirements and eligibility criteria. Some allow immediate access without approval; others require a vetting process and use-case review before access can be granted.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "official": true,
+      "pageDate": "2026-05-18"
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Community Management API is restricted exclusively to registered legal organizations for commercial use cases, and personal email addresses fail vetting.",
+      "quote": "At this time, our Community Management APIs are only available to registered legal organizations for commercial use cases only.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "official": true,
+      "pageDate": "2023-01-10"
+    },
+    {
+      "topic": "app_creation",
+      "claim": "Community Management API must be the only product on a new developer application when requesting Development Tier access; if the app already has other products, the request button is grayed out.",
+      "quote": "The Community Management API requires that it be the only product associated with a developer application due to legal and security constraints. If your current application already has other provisioned products (for example, Ads API, Share) or pending product requests, the option to request the Community Management API is disabled (grayed out).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "official": true,
+      "pageDate": "2026-05-18"
+    },
+    {
+      "topic": "test_limits",
+      "claim": "Community Management API starts on Development Tier with limits of 500 calls/day per app, 100 calls/day per member, no BATCH_GET calls, and no Social Actions webhooks, and apps must upgrade to Standard Tier within 12 months or lose access.",
+      "quote": "For the Community Management API, you do need to upgrade to Standard tier within twelve months of receiving API access to move your application to live production phase and to remove API call restrictions. If you don't apply for Standard tier within twelve months, we'll remove your API access due to inactivity.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
+      "official": true,
+      "pageDate": "2026-12-11"
+    },
+    {
+      "topic": "test_limits",
+      "claim": "Advertising API starts on Development Tier, allowing GET calls on unlimited ad accounts but POST (write) calls on at most 5 mapped Ad Accounts; Standard Tier is required only to create or manage ads for more than 5 Ad Accounts.",
+      "quote": "Open to qualified developers, so you can build end-to-end workflows before obtaining full permissions. This tier enables you to POST for up to 5 Ad Accounts and GET for an unlimited number of accounts.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-tiers",
+      "official": true,
+      "pageDate": "2026-04-01"
+    },
+    {
+      "topic": "review_materials",
+      "claim": "For vetted API products, a vetting survey is automatically generated in the Developer Portal and must be completed within 21 days along with a verified business email, legal entity details, website, privacy policy, and LinkedIn Page super-admin verification.",
+      "quote": "When you apply for API products that require vetting of your company and use case, a survey is automatically generated and made available in the Developer Portal. You must complete this survey within 21 days from the date it is triggered.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "official": true,
+      "pageDate": "2026-05-18"
+    },
+    {
+      "topic": "review_materials",
+      "claim": "Upgrading Community Management API to Standard Tier requires a completed Standard Tier access form, test credentials for reviewers, and a downloadable high-resolution screencast under 5 minutes demonstrating the OAuth flow and every requested use case.",
+      "quote": "To upgrade to Community Management Standard tier, you need to complete a Standard tier access form, submit a screen recording of your app, and share test credentials for your app.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start",
+      "official": true,
+      "pageDate": "2026-02-16"
+    },
+    {
+      "topic": "review_wait",
+      "claim": "LinkedIn states that the review process for an Advertising API Standard Tier upgrade can take up to 30 business days due to high request volume.",
+      "quote": "The review process can take up to 30 business days due to the high volume of requests. LinkedIn follows up with status updates as the review progresses.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "official": true,
+      "pageDate": "2026-05-18"
+    },
+    {
+      "topic": "review_wait",
+      "claim": "Restricted Marketing APIs such as Audience Insights and Media Planning are reviewed case by case with no fixed timeline, and Matched Audiences interest-form submissions receive follow-up within up to 60 days only if selected.",
+      "quote": "For restricted APIs, LinkedIn evaluates applications based on partnership fit and access criteria. Restricted APIs are evaluated on a case-by-case basis with no fixed timeline — contact Developer Support for status updates.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+      "official": true,
+      "pageDate": "2026-10-14"
+    },
+    {
+      "topic": "scopes",
+      "claim": "Key member-read permissions including r_member_social and r_full_profile are closed to new applications, and displaying a company page feed off LinkedIn is not an approved use case.",
+      "quote": "r_member_social is a closed permission, and we're not accepting access requests this time due to resource constraints.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
+      "official": true,
+      "pageDate": "2026-12-11"
+    },
+    {
+      "topic": "token_lifetime",
+      "claim": "LinkedIn 3-legged OAuth access tokens expire after 60 days, and programmatic refresh tokens (valid for a fixed 365 days) are restricted to approved Marketing Developer Platform partners.",
+      "quote": "LinkedIn offers programmatic refresh tokens that are valid for a fixed length of time. By default, access tokens are valid for 60 days and programmatic refresh tokens are valid for a year. The member must reauthorize your application when refresh tokens expire.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+      "official": true,
+      "pageDate": "2025-05-31"
+    },
+    {
+      "topic": "redirect_uri",
+      "claim": "Standard 3-legged OAuth redirect URLs must be absolute HTTPS URLs without hash fragments, and query parameters are stripped/ignored.",
+      "quote": "The URI your users are sent back to after authorization. This value must match one of the Redirect URLs defined in your application configuration.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "official": true,
+      "pageDate": "2025-11-10"
+    },
+    {
+      "topic": "pkce",
+      "claim": "LinkedIn provides a native PKCE (S256) flow on a separate endpoint using loopback IPs (127.0.0.1 or [::1]), but developers must contact LinkedIn to enable PKCE on their app.",
+      "quote": "Once you have the app created, please reach out to your point of contact at LinkedIn, and we will enable PKCE OAuth 2 flow for your app.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow-native",
+      "official": true,
+      "pageDate": "2018-09-07"
+    },
+    {
+      "topic": "rate_limits",
+      "claim": "Community Management API Development Tier enforces daily rate limits of 500 requests per app and 100 requests per member (increased from 100/10), while self-serve Sign In and Share products allow 100,000 requests/day per app (500 and 150/day per member respectively).",
+      "quote": "Default API rate limits for Community Management API Development Tier have been increased: Per App: Increased from 100 to 500 requests. Per Member: Increased from 10 to 100 requests.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+      "official": true,
+      "pageDate": "2026-03-31"
+    },
+    {
+      "topic": "recent_change",
+      "claim": "LinkedIn Marketing API enforces monthly version sunsets (e.g., version 202601 sunsets January 15, 2027), and version 202610 added post-boost scopes (r_member_boost, rw_member_boost, r_organization_boost, rw_organization_boost).",
+      "quote": "Deprecation Notice: The Marketing Version 202601 (Marketing January 2026) will be sunset on January 15, 2027. We recommend that you migrate to the latest versioned APIs to avoid disruptions.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+      "official": true,
+      "pageDate": "2026-10-14"
+    },
+    {
+      "topic": "contact_route",
+      "claim": "Developers submit vetting appeals, Advertising API Standard Tier upgrade tickets, and technical support requests via the LinkedIn Developer Support Contact form using their Application Client ID.",
+      "quote": "If your API access is denied due to identity vetting issues, submit a vetting appeal using the Contact form.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "official": true,
+      "pageDate": "2026-05-18"
+    }
+  ],
+  "endpoints": {
+    "authorize": "https://www.linkedin.com/oauth/v2/authorization",
+    "token": "https://www.linkedin.com/oauth/v2/accessToken",
+    "developerConsole": "https://www.linkedin.com/developers/apps",
+    "discovery": "https://www.linkedin.com/oauth/.well-known/openid-configuration"
+  },
+  "couldNotVerify": [
+    "Official stated review wait time specifically for Community Management API Development Tier or Standard Tier applications (only Advertising API tier upgrade states up to 30 business days in https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide, and Matched Audiences interest forms state up to 60 days in https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq).",
+    "Official API pricing or fee schedule for Sign In with LinkedIn, Share on LinkedIn, Community Management API, or Advertising API (no official Microsoft Learn documentation page states fees or explicitly confirms free commercial API pricing for these products).",
+    "Whether any maximum member/user connection cap applies to self-serve Sign In with LinkedIn or Share on LinkedIn apps beyond their daily rate limits (100,000 requests/day per app).",
+    "Whether LinkedIn requires a formal annual security assessment or third-party vulnerability scan for Community Management or Advertising API Standard Tier partners (docs state compliance with LinkedIn security, privacy, and trust requirements and ongoing monitoring, without specifying an annual audit schedule)."
+  ],
+  "conflicts": [
+    "Matched Audiences API availability: https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access states 'The Advertising API, Community Management API, Events Management API, Lead Sync API, Conversions API, and Matched Audiences API are open to all approved developers — apply through the standard process,' whereas https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq states 'rw_dmp_segments is available in the Matched Audiences API, which is a private API program that is available to qualified developers who meet additional criteria for access.'",
+    "Re-applying after denial vs incomplete vetting: https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review states that if an application is rejected, 'You won't be able to re-apply for Development tier access with your existing app' (requiring a new app), whereas https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide states that applications closed as 'Insufficient Details' (such as missing the 21-day survey deadline) get a Reapply flow 'without creating a new application.'"
+  ]
+}

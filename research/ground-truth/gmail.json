@@ -1,0 +1,183 @@
+{
+  "app": "Gmail via Google OAuth",
+  "slug": "gmail",
+  "checkedOn": "2026-12-28",
+  "facts": [
+    {
+      "topic": "account_needed",
+      "claim": "Registering an OAuth app for Gmail requires a Google Cloud project with the Gmail API enabled through the Google API Console.",
+      "quote": "For your app to access and use Google OAuth APIs, it must have a corresponding Google Cloud project. A cloud project allows you to identify your app with Google and set up the configurations needed for your app to access Google APIs.",
+      "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "app_creation",
+      "claim": "External apps can reach any Google Account subject to publishing status, while Personal mode (single creator account, irreversible) and Internal mode (Workspace organization only) work immediately without OAuth verification.",
+      "quote": "Personal mode apps do not require OAuth app verification, are not subject to the OAuth user cap or 7-day test user token expiration, and do not display the unverified app screen.",
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "scopes",
+      "claim": "Gmail API categorizes scopes into non-sensitive (such as gmail.labels), sensitive (such as gmail.send), and restricted (mail.google.com, gmail.readonly, gmail.modify, gmail.compose, gmail.insert, gmail.metadata, and gmail.settings.*).",
+      "quote": "Restricted: These scopes provide wide access to Google user data and require restricted scope OAuth App Verification.",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "official": true,
+      "pageDate": "2026-09-10"
+    },
+    {
+      "topic": "scopes",
+      "claim": "Using SMTP-only sending with the restricted https://mail.google.com/ scope violates Google's minimum-scope policy; apps must instead use the Gmail API with the sensitive gmail.send scope.",
+      "quote": "To use the Gmail API and continue with the verification process, you will need to migrate off SMTP protocol and use the sensitive https://www.googleapis.com/auth/gmail.send scope instead.",
+      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "test_limits",
+      "claim": "External apps in Testing publishing status are capped at 100 explicitly listed test users, each consuming quota once added.",
+      "quote": "Projects configured with a publishing status of Testing are limited to up to 100 test users listed in the OAuth consent screen. A test user consumes a project's test user quota once added to the project.",
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "test_limits",
+      "claim": "Unverified External apps requesting unapproved sensitive or restricted scopes face a permanent lifetime cap of 100 new users that cannot be reset or changed.",
+      "quote": "The user cap limits the number of users that can grant permission to your app when requesting unapproved sensitive or restricted scopes. The user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "token_lifetime",
+      "claim": "External apps in Testing mode receive refresh tokens that expire after 7 days unless they request only basic OpenID/email/profile scopes.",
+      "quote": "A Google Cloud Platform project with an OAuth consent screen configured for an external user type and a publishing status of \"Testing\" is issued a refresh token expiring in 7 days, unless the only OAuth scopes requested are a subset of name, email address, and user profile",
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "official": true,
+      "pageDate": "2026-11-19"
+    },
+    {
+      "topic": "token_lifetime",
+      "claim": "In production, Google limits each Google Account to 100 active refresh tokens per OAuth client ID (invalidating the oldest without warning), and refresh tokens also stop working if unused for six months or if the user changes their password with Gmail scopes.",
+      "quote": "There is currently a limit of 100 refresh tokens per Google Account per OAuth 2.0 client ID. If the limit is reached, creating a new refresh token automatically invalidates the oldest refresh token without warning.",
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "official": true,
+      "pageDate": "2026-11-19"
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Requesting sensitive or restricted scopes on an External production app triggers OAuth app verification, whereas non-sensitive-only apps still require brand verification to display an app name and logo on the consent screen.",
+      "quote": "If your app utilizes only non-sensitive scopes, it is not mandatory for your app to complete the app verification process. However, if you want your app to display an app name and logo on the OAuth consent screen, you will need to complete a lighter-weight verification process known as \"brand-verification\".",
+      "url": "https://support.google.com/cloud/answer/13463073?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Apps must hold a published brand verification status before requesting scope verification, and approved brand verification results expire if not published within 7 days.",
+      "quote": "Note: You must have a published branding status before you can request verification for data access (scopes).",
+      "url": "https://support.google.com/cloud/answer/15549049?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_wait",
+      "claim": "Google's FAQ states expected verification completion times of 2-3 business days for Brand Verification, 10 business days for Sensitive Scope Verification, and 6 weeks for Restricted Scope Verification, noting these estimates are not guaranteed.",
+      "quote": "Sensitive Scope Verification Ensure that an app’s usage of sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data per the Google API policy and the Additional Requirements for Specific API Scopes. 10 Business days",
+      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_wait",
+      "claim": "Google estimates 6 weeks for Restricted Scope Verification (plus developer responsiveness and the required security assessment) and notes that automated brand verification checks usually complete in a few minutes.",
+      "quote": "Restricted Scope Verification Ensure that an app does not misuse user data obtained using restricted scopes per the Google API policy and the Additional Requirements for Specific API Scopes. An additional Security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request. 6 weeks",
+      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_materials",
+      "claim": "Verification requires a Search Console-verified domain homepage (not only a login page), a matching privacy policy covering Limited Use disclosures, written narrow-scope justifications, and an English demo video showing the complete OAuth consent screen and scope usage.",
+      "quote": "Show the complete OAuth Consent Screen. The consent screen must also show the same exact scopes you are requesting (or you have already been verified for) when you submit your app for re-verification. Please ensure the language setting on the bottom-left corner of the consent screen is toggled to “English”.",
+      "url": "https://support.google.com/cloud/answer/13464321?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "security_assessment",
+      "claim": "Apps accessing restricted Gmail scopes that store or transmit data on servers must pass an annual CASA security assessment (Assurance Level AL1 or AL2) and obtain a Letter of Validation (LOV) every 12 months regardless of code changes.",
+      "quote": "Apps that access restricted scopes are required to complete a security assessment every 12 months. This 12-month period is calculated from the effective date of the app's previous \"Letter of Validation\" (LOV).",
+      "url": "https://support.google.com/cloud/answer/13463816?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "cost",
+      "claim": "Google charges no fee for OAuth verification or CASA, and Gmail API Standard Tier has no usage charges, but developers pay CASA-authorized independent security assessors directly at negotiated lab rates.",
+      "quote": "Google does not charge the developer any fees for security assessment. Security assessments are conducted by CASA authorized independent security assessors.",
+      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "The App Defense Alliance deprecated CASA self-scanning (old Tier 2); under CASA's June 2026 assurance-level model, both AL1 and AL2 are lab-tested and lab-verified by an ADA-authorized lab.",
+      "quote": "AL1 has a lab tested and validated assurance level where developers can contact one of the ADA authorized labs to complete an AL1 assessment.",
+      "url": "https://appdefensealliance.dev/casa/casa-tiering",
+      "official": true,
+      "pageDate": "2026-06-27"
+    },
+    {
+      "topic": "recent_change",
+      "claim": "Google now requires isolating AI-agent OAuth clients with a dedicated AI-agent checkbox, enforces Google Workspace MCP server or gwscli usage for external AI agents starting February 1, 2027, and began restricting extra Gmail API quota to the Scaled Tier on November 24, 2026 (billing starts April 1, 2027).",
+      "quote": "Note: MCP requirement enforcement starts February 1, 2027. External AI agents or similar access tools calling Google Workspace data must use Google Workspace MCP servers or gwscli.",
+      "url": "https://developers.google.com/workspace/gmail/api/guides/quotas",
+      "official": true,
+      "pageDate": "2026-12-12"
+    },
+    {
+      "topic": "redirect_uri",
+      "claim": "Web application redirect URIs must use HTTPS (with localhost exempt), cannot use raw IP addresses (except localhost), wildcards, fragments, or path traversals, and changes can take 5 minutes to a few hours to propagate.",
+      "quote": "Redirect URIs must use the HTTPS scheme, not plain HTTP. Localhost URIs (including localhost IP address URIs) are exempt from this rule.",
+      "url": "https://support.google.com/cloud/answer/15549257?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "pkce",
+      "claim": "Google supports PKCE (S256 and plain in OpenID discovery) and checks via Project Checkup that installed apps use PKCE and all flows use the state parameter.",
+      "quote": "You are using Proof Key for Code Exchange (PKCE) to make the installed app OAuth flow more secure.",
+      "url": "https://support.google.com/cloud/answer/15548748?hl=en",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "other",
+      "claim": "Under Google's Workspace API User Data Policy, Gmail user data may only be used for personalized AI models serving a user-facing feature and may never be used to train or improve foundational or frontier AI models.",
+      "quote": "Google User Data may not be used to train or improve foundational or frontier models or be stored in conjunction with such models.",
+      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+      "official": true,
+      "pageDate": null
+    }
+  ],
+  "endpoints": {
+    "authorize": "https://accounts.google.com/o/oauth2/v2/auth",
+    "token": "https://oauth2.googleapis.com/token",
+    "developerConsole": "https://console.cloud.google.com/",
+    "discovery": "https://accounts.google.com/.well-known/openid-configuration"
+  },
+  "couldNotVerify": [
+    "Official dollar pricing for CASA AL1/AL2 (Tier 2/Tier 3) security assessments: Google states fees are agreed directly between the developer and an independent authorized assessor without Google's involvement, and the App Defense Alliance does not publish fixed lab prices.",
+    "Official turnaround time for a third-party CASA lab assessment itself (Google's 6-week estimate is for Restricted Scope Verification, while lab audit duration varies by assessor).",
+    "Exact numeric threshold for Google's per-project new-user authorization rate limit (Google states in support.google.com/cloud/answer/9028764 that it depends on app history, developer reputation, and riskiness, with appeal responses in 5 business days).",
+    "Exact launch dates for Google Auth Platform Personal mode and the 'Use this client for an AI-powered agent' checkbox, because Google Cloud Help Center articles do not display publication or last-updated dates."
+  ],
+  "conflicts": [
+    "CASA tiering and self-scanning status: https://support.google.com/cloud/answer/13463817?hl=en (OAuth Verification FAQ) still mentions a 'free tier 2 assessment' and 'Tier 3' assessments, whereas https://support.google.com/cloud/answer/13465431?hl=en (Security Assessment) assigns apps to 'AL1 or AL2 assurance level', https://appdefensealliance.dev/casa/tier-2/tier2-overview warns that 'The CASA self scanning process is deprecated', and https://appdefensealliance.dev/casa/casa-tiering (updated 2026-06-27) lists both AL1 and AL2 as 'Lab Tested - Lab Verified' via an ADA authorized lab.",
+    "Brand verification wait time: https://support.google.com/cloud/answer/15549049?hl=en states clicking 'Verify Branding' starts an evaluation that 'usually completes in a few minutes' (with additional review if undetermined), whereas https://support.google.com/cloud/answer/13463817?hl=en lists Brand Verification's expected time of completion as '2-3 Business days'."
+  ]
+}

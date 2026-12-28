@@ -1,0 +1,157 @@
+{
+  "app": "Slack",
+  "slug": "slack",
+  "checkedOn": "2026-12-28",
+  "facts": [
+    {
+      "topic": "account_needed",
+      "claim": "Creating a Slack app requires a Slack workspace, and developers can enroll in the Slack Developer Program to provision free Enterprise-ready developer sandboxes at no additional cost.",
+      "quote": "A developer sandbox is an Enterprise org environment (a network of two or more Slack workspace instances) that can be used to build against all Slack features safely and securely, without an additional cost.",
+      "url": "https://docs.slack.dev/tools/developer-sandboxes",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "app_creation",
+      "claim": "Newly created Slack apps are undistributed single-workspace apps that work immediately in their own workspace via one-click install with no review, but cannot be installed in other workspaces until OAuth 2.0 and public distribution are activated.",
+      "quote": "Undistributed apps exist on a single workspace and can use the full range of app capabilities, but they can't be distributed to other workspaces.",
+      "url": "https://docs.slack.dev/app-management/distribution",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "app_creation",
+      "claim": "Clicking Activate Public Distribution in Manage Distribution turns an app into an unlisted distributed app installable by other workspaces without Marketplace review, intended for early-customer pilots rather than commercial distribution.",
+      "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the Slack Marketplace.",
+      "url": "https://docs.slack.dev/app-management/distribution",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "redirect_uri",
+      "claim": "Slack OAuth redirect URLs must use HTTPS, cannot contain an anchor (#), allow up to 1,000 URLs (max 2,500 characters each), and require redirect_uri to match or be a subdirectory of a configured URL identically across Authorize and Access steps.",
+      "quote": "Your redirect_uri must match or be a subdirectory of a Redirect URL configured under App Management. A Redirect URL can not contain an anchor (#).",
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "pkce",
+      "claim": "Slack supports PKCE via oauth_config.pkce_enabled in the app manifest (irreversible once enabled) and code_verifier on oauth.v2.access, while Marketplace apps are required to use the state parameter.",
+      "quote": "To prevent forgery attacks, your app must use the state parameter when requesting access to customer data during the OAuth flow.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "scopes",
+      "claim": "Slack OAuth v2 separates bot scopes (scope) from user scopes (user_scope), makes repeated installs strictly additive, and Marketplace review rejects broad or restricted scopes such as admin.*, identity.*, search:read, workflow.steps:execute, and triggers:*.",
+      "quote": "In addition, you’ll also need to ensure that your app does not request legacy/restricted scopes, scopes that provide extensive access to workspace data, or coded workflow scopes (e.g. identity.*, workflow.steps:execute, read, post, client, admin.*, search:read, triggers:*).",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "token_lifetime",
+      "claim": "OAuth authorization codes expire after 10 minutes, standard Slack access tokens do not expire unless revoked or uninstalled, and enabling irreversible token rotation switches access tokens to 12-hour lifetimes (43,200 seconds) with single-use refresh tokens.",
+      "quote": "Without token rotation, the access token never expires. With token rotation, it expires every 12 hours.",
+      "url": "https://docs.slack.dev/authentication/using-token-rotation",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Under Slack's updated API Terms of Service, the Slack Marketplace is the only appropriate channel for commercially distributing apps (including unlisted apps or templated custom apps), and Marketplace approval is also required for Real-time Search API, Slack MCP server, and Tier 3 message-history limits.",
+      "quote": "The updated terms confirm that the Slack Marketplace is the only appropriate channel for commercially distributing apps built with Slack APIs, whether those apps are \"unlisted\" (published outside of the Marketplace) or provide a customer instructions for a templated custom app that connects to your product.",
+      "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+      "official": true,
+      "pageDate": "2025-05-29"
+    },
+    {
+      "topic": "test_limits",
+      "claim": "Apps cannot even submit to the Slack Marketplace until installed and tested on 10 or more active workspaces (used in the past 28 days, excluding sandboxes; Discovery API security/compliance partners are exempt).",
+      "quote": "Your app has been installed on 10 or more active workspaces and the service has been tested on those workspaces in accordance with the above bullet. An active workspace is a workspace that has been used in the past 28 days.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_wait",
+      "claim": "Slack states preliminary Marketplace review takes up to 10 business days (with queue resets on resubmission), and functional review takes up to 10 weeks for new submissions and 6 weeks for updates to published apps.",
+      "quote": "Currently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_materials",
+      "claim": "New Marketplace submissions require a short demo video covering the full installation, OAuth flow, setup, end-to-end features, and uninstallation, plus test account credentials populated with dummy data and public landing, support, and privacy policy pages.",
+      "quote": "For a new submission, it should include a video showing the full installation and OAuth flow, set-up process, and end-to-end functionality, including uninstallation.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "cost",
+      "claim": "Slack charges nothing for Slack Marketplace inclusion, and developers may charge customers and offer paid plans even before Marketplace approval while meeting the minimum installation threshold.",
+      "quote": "Slack does not charge for Marketplace inclusion, so it is open to developers who meet Marketplace guidelines and submit for review.",
+      "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+      "official": true,
+      "pageDate": "2025-05-29"
+    },
+    {
+      "topic": "rate_limits",
+      "claim": "Unlisted apps installed outside their own org without Slack Marketplace approval are restricted to Tier 1 (1 request per minute) and at most 15 messages per request on conversations.history and conversations.replies, whereas internal and Marketplace-approved apps keep Tier 3 (50+ requests/min, up to 1,000 objects).",
+      "quote": "Unlisted apps that aren't approved for the Slack Marketplace get Tier 1 limits and at most 15 messages per request from conversations.history and conversations.replies. Internal apps and Marketplace-approved apps aren't affected.",
+      "url": "https://docs.slack.dev/apis/web-api/rate-limits",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "On May 29, 2025, Slack updated its API Terms of Service (effective June 30, 2025 for pre-existing apps) and immediately enforced the Tier 1 / 15-message limit on new non-Marketplace apps and new installations of existing unlisted apps (grandfathering existing installations).",
+      "quote": "New non-Marketplace applications and new installations of existing non-Marketplace applications will be subject to the updated rate limits immediately, as of May 29, 2025.",
+      "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+      "official": true,
+      "pageDate": "2025-05-29"
+    },
+    {
+      "topic": "marketplace",
+      "claim": "Once published in the Slack Marketplace, an app's live configuration is locked so scope, feature, or redirect URI changes require re-review, and apps that export/backup messages or use Slack data to train LLMs are prohibited.",
+      "quote": "Once your app is published in the Slack Marketplace, the live version of your app is locked. This means that you will not be able to make any changes to your app’s configuration, features, or scopes without re-submitting the app for review.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "security_assessment",
+      "claim": "Slack may conduct an advanced Security Review (automated web/network scanning plus manual scope, vulnerability, and architecture testing) on submitted or published Marketplace apps and can block or delist apps that fail.",
+      "quote": "Our team may also perform an advanced security review at any point after an app is submitted to the Slack Marketplace. Please note that your app may be blocked or removed from the Slack Marketplace if it doesn’t meet our security requirements.",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "contact_route",
+      "claim": "Marketplace review feedback arrives in the app settings submission flow and via email, security review emails come from slack-marketplace-security@salesforce.com, and security incidents are reported through the Slack Help Center.",
+      "quote": "Please note: correspondence regarding an upcoming security review will come from slack-marketplace-security@salesforce.com (formerly appdirectory-security@slack-corp.com).",
+      "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
+      "official": true,
+      "pageDate": null
+    }
+  ],
+  "endpoints": {
+    "authorize": "https://slack.com/oauth/v2/authorize",
+    "token": "https://slack.com/api/oauth.v2.access",
+    "developerConsole": "https://api.slack.com/apps",
+    "discovery": "https://slack.com/.well-known/openid-configuration"
+  },
+  "couldNotVerify": [
+    "Any hard upper cap on the number of workspaces that can install an unlisted (publicly distributed, non-Marketplace) Slack app: Slack states unlisted apps are for development/pilots and throttles conversations.history and conversations.replies, but does not publish a fixed max workspace count.",
+    "Stated turnaround time for Slack's advanced Security Review: Slack states on docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review that it cannot inform developers when testing will occur.",
+    "Any direct email address for general Slack Marketplace pre-submission questions (review feedback happens inside the app settings submission flow, while slack-marketplace-security@salesforce.com is only for security review correspondence)."
+  ],
+  "conflicts": [
+    "Minimum traction threshold for Slack Marketplace eligibility: https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide states 'Your app has been installed on 10 or more active workspaces' (used in the past 28 days), whereas https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements deems apps unsuitable if they 'are installed on less than 10 active workspaces and have less than 20 monthly active users' and specifies '(and that are not sandboxes)'."
+  ]
+}

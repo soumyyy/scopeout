@@ -1,0 +1,174 @@
+{
+  "app": "Xero",
+  "slug": "xero",
+  "checkedOn": "2026-12-28",
+  "facts": [
+    {
+      "topic": "account_needed",
+      "claim": "To get started, developers sign up for a free Xero account, enable the Xero Demo Company, and register an OAuth 2.0 application in the Xero Developer Portal.",
+      "quote": "Signup for a free Xero account Enable the Xero demo company Add your OAuth 2.0 application (you’ll be prompted to login to Xero first)",
+      "url": "https://developer.xero.com/documentation/getting-started-guide/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "app_creation",
+      "claim": "When creating an app, developers choose Single Organisation ('Just my organisation') or Multi Organisation ('Multiple organisations'), and new apps start on a free plan immediately with no approval required.",
+      "quote": "New apps created in the Xero Developer portal default to a free plan. In order to access additional benefits, you will need to move to a paid plan and add your payment details.",
+      "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "Effective March 2026, Xero transitioned to a tiered pricing model based on active connections and monthly API egress, deprecating Xero App Store Subscriptions (XASS) billing.",
+      "quote": "Effective March 2026, we have shifted to a tiered pricing model based on connections and API usage. As part of this we transition, we have deprecated XASS billing.",
+      "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/faqs/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "test_limits",
+      "claim": "Under the March 2026 tiers, a free Starter Multi Organisation app is capped at 5 organisation connections (1,000 calls/day/org), and each Xero organisation can connect at most 5 uncertified apps total.",
+      "quote": "Each organisation or practice is limited to connecting a maximum of five uncertified apps. There is no limit on connecting certified apps. A Single Organisation App counts toward the organisation’s limit of five uncertified apps.",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "cost",
+      "claim": "Multi Organisation app tiers charge a flat monthly credit-card fee per app (tax exclusive) with unlimited ingress: Starter (5 connections, free), Core (50 connections, $35 AUD/mo, 10 GB egress), Plus (1,000 connections, $245 AUD/mo, 50 GB egress), Advanced (10,000 connections, $1,445 AUD/mo, 250 GB egress), and Enterprise (unlimited connections, Price on Application).",
+      "quote": "Each plan is a flat monthly fee per app. It includes a monthly data egress allotment and any extra egress is charged per GB. Ingress is unlimited on every plan.",
+      "url": "https://developer.xero.com/pricing",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "cost",
+      "claim": "API data egress overages cost $2.40 AUD per GB on Core, Plus, and Advanced plans and $2.60 AUD per GB on Single Organisation Maker ($25 AUD/mo) and Builder ($150 AUD/mo) plans, excluding the Organisation endpoint.",
+      "quote": "For the Core, Plus, and Advanced plans, the overage fee for Xero API usage egress is $2.40 AUD per GB above the included monthly allotment. For the Maker and Builder plans, Xero API usage egress is $2.60 AUD per GB above the included monthly allotment",
+      "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_trigger",
+      "claim": "Multi Organisation apps can grow beyond the 5 free Starter connections to 50 connections by paying for the Core plan without certification, but upgrading to Plus (up to 1,000 connections) or higher requires passing Xero App Certification.",
+      "quote": "Open the app's Manage plan page. Choose buy for Core, apply for Plus (your app will need to pass certification), or request Advanced features once you're on Core.",
+      "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_materials",
+      "claim": "Passing certification requires having 10 active customer connections, meeting all certification checkpoints (connection management, branding, App Launcher URL, minimal scopes plus offline_access, error handling, data integrity, mapping, and tax), and potentially providing a test account.",
+      "quote": "Reviewing your integration, this is based on the certification checkpoints, additional requirements may apply depending on your use case. You may need to provision a test account for us.",
+      "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "review_materials",
+      "claim": "Xero requires at least ten active customer connections before an app can be certified.",
+      "quote": "Find customers who love your app, you'll need ten to get certified. See our certification checkpoints and best practices for more details.",
+      "url": "https://developer.xero.com/grow-with-xero",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "security_assessment",
+      "claim": "Before reaching 1,000 connections (Advanced/Enterprise plans) or accessing premium APIs (Journals, XPM, Xero HQ, bulk connections), apps must pass an initial and annual security self-assessment, or connections remain capped at 999.",
+      "quote": "To meet our global security standards for Xero app partners, you’ll need to successfully complete a self-assessment before reaching 1000 connections or using our practice APIs. Until then, your connection numbers will be capped at 999",
+      "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "marketplace",
+      "claim": "Xero App Store listing is unavailable on Starter and Core, optional on Plus and Advanced, and mandatory on Enterprise, with a 15% referral revenue share on App Store referrals.",
+      "quote": "For Multi Organisation apps, a Xero App Store listing is only required for the Enterprise plan, recommended but optional for the Plus and Advanced plan, and not available for the Starter and Core plans.",
+      "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "Apps created on or after March 2, 2026 must use Xero's new granular OAuth scopes, while apps created earlier have until September 2027 to migrate from broad scopes.",
+      "quote": "Apps created before 2 March 2026 will have until September 2027 to move from broad scopes to granular scopes, however, we recommend updating as soon as possible.",
+      "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "recent_change",
+      "claim": "From December 1, 2026, developers can no longer create new Custom Connection apps or buy Custom Connection subscriptions, with existing ones working until September 2027.",
+      "quote": "From 1 December 2026, you are no longer able to build a new Custom Connection app or buy Custom Connection subscriptions. Existing Custom Connection apps keep working until September 2027.",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/overview/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "scopes",
+      "claim": "Certification requires requesting minimal scopes and mandates including the offline_access scope so the app can maintain persistent connections using refresh tokens.",
+      "quote": "Using the offline_access scope is a requirement for certification. Using this scope means you will be able to get a refresh token and so can maintain an offline connection.",
+      "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "token_lifetime",
+      "claim": "Access tokens expire in 30 minutes and refresh tokens expire in 60 days; each refresh rotates the refresh token with a 30-minute grace period to retry the prior token.",
+      "quote": "Access tokens expire after 30 minutes. Your app can refresh an access token without user interaction by using a refresh token. You get a refresh token by requesting the offline_access scope during the initial user authorization. Refresh tokens expire after 60 days.",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "redirect_uri",
+      "claim": "Redirect URIs must use HTTPS, except http://localhost/ is allowed for testing; http://127.0.0.1 and custom URL schemes are not supported.",
+      "quote": "The redirect URI is the URL on your server that Xero sends the user back to. It must be an https address. For testing you can use http://localhost/, but not http://127.0.0.1.",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "pkce",
+      "claim": "Xero supports OAuth 2.0 PKCE with S256 and requires it for desktop and mobile apps that cannot store a client secret, while Single Page Apps (SPAs) are not supported.",
+      "quote": "The PKCE flow is required for applications like desktop and mobile apps that can’t securely store a client secret. Single Page Apps (SPAs) are not currently supported.",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/pkce-flow/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "rate_limits",
+      "claim": "API rate limits per tenant are 5 concurrent calls, 60 calls per minute, and 1,000 calls per day on free plans or 5,000 calls per day on paid plans, plus 10,000 calls per minute across all tenants.",
+      "quote": "Concurrent Limit: 5 calls in progress at one time Minute Limit: 60 calls per minute Daily Limit: 1,000 calls per day for free plans, 5,000 calls per day for paid plans.",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+      "official": true,
+      "pageDate": null
+    },
+    {
+      "topic": "contact_route",
+      "claim": "Apps using Practice APIs (including XPM) require prior approval via api@xero.com, financial services apps require prior approval via Xero's form, and Multi Organisation plan downgrades or cancellations require raising an API Support case.",
+      "quote": "You can't cancel from the developer portal, yet. To move to the Starter plan, you need to raise a case with API Support and our team will process it.",
+      "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "official": true,
+      "pageDate": null
+    }
+  ],
+  "endpoints": {
+    "authorize": "https://login.xero.com/identity/connect/authorize",
+    "token": "https://identity.xero.com/connect/token",
+    "developerConsole": "https://developer.xero.com/app/manage",
+    "discovery": "https://identity.xero.com/.well-known/openid-configuration"
+  },
+  "couldNotVerify": [
+    "Official stated turnaround time for Xero App Certification review (neither the certification checkpoints, building-and-growing guide, nor pricing FAQs state how many days or weeks certification review takes).",
+    "Typical review timeline and approval criteria for Journals endpoint and Xero Practice Manager API use-case approval (https://developer.xero.com/faq/pricing-and-policy-updates explicitly instructs developers to contact Xero support rather than stating a timeline).",
+    "Enterprise tier monthly pricing, egress allotment, and overage rate (listed as Price on Application and Volume on Application on https://developer.xero.com/pricing)."
+  ],
+  "conflicts": [
+    "Sign Up with Xero requirement for certification: https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/ lists 'you’ve built Sign Up with Xero and have ten active customer connections' under Reviewing your integration prerequisites, whereas https://developer.xero.com/faq/pricing-and-policy-updates ('Sign Up with Xero is still recommended for ecosystem apps listed on the Xero App Store, but not required') and https://developer.xero.com/documentation/guides/oauth2/overview/ state Sign Up with Xero is optional.",
+    "Legacy 25-connection uncertified cap vs March 2026 tiered caps: older Xero OAuth 2.0 FAQ URLs referencing a 25-organisation uncertified cap (such as https://developer.xero.com/faq/migration/oauth2-app-types and https://developer.xero.com/faq/all/client-credentials) now return page_not_found, and https://developer.xero.com/pricing now sets the free Starter cap at 5 connections while allowing uncertified apps on the paid Core plan ($35 AUD/month) up to 50 connections before certification is required for Plus (up to 1,000 connections)."
+  ]
+}

@@ -1,0 +1,557 @@
+{
+ "checkedOn": "2026-12-28",
+ "rows": [
+  {
+   "slug": "linear",
+   "point": "Agent distribution",
+   "guideSaid": "Both modes can launch in a day without review.",
+   "sourceSays": "Separate ordinary OAuth from agents. Linear directs agents to submit but gives no approval deadline or enforcement rule.",
+   "url": "https://linear.app/developers/agents",
+   "result": "open"
+  },
+  {
+   "slug": "linear",
+   "point": "Public setting",
+   "guideSaid": "Public distribution opens installs across workspaces.",
+   "sourceSays": "The manifest distinguishes private and public installs.",
+   "url": "https://linear.app/developers/oauth-app-manifests",
+   "result": "right"
+  },
+  {
+   "slug": "linear",
+   "point": "Development cost",
+   "guideSaid": "Agent development is free.",
+   "sourceSays": "Linear charges nothing to develop agents.",
+   "url": "https://linear.app/developers/agents",
+   "result": "right"
+  },
+  {
+   "slug": "linear",
+   "point": "Agent installs",
+   "guideSaid": "Workspace admins install agents.",
+   "sourceSays": "Workspace scope requires admin rights.",
+   "url": "https://linear.app/developers/agents",
+   "result": "right"
+  },
+  {
+   "slug": "linear",
+   "point": "Local approval",
+   "guideSaid": "Paid workspaces can restrict installs.",
+   "sourceSays": "Enterprise owners or other paid workspace admins can enable approvals.",
+   "url": "https://linear.app/docs/third-party-application-approvals",
+   "result": "right"
+  },
+  {
+   "slug": "linear",
+   "point": "Listing eligibility",
+   "guideSaid": "Formal companies should build useful integrations.",
+   "sourceSays": "Linear generally excludes hobby projects.",
+   "url": "https://linear.app/docs/integration-directory",
+   "result": "right"
+  },
+  {
+   "slug": "linear",
+   "point": "Asset delivery",
+   "guideSaid": "The stage requires email but the step allows links.",
+   "sourceSays": "Form links also work.",
+   "url": "https://linear.app/docs/integration-directory",
+   "result": "incomplete"
+  },
+  {
+   "slug": "linear",
+   "point": "App registration",
+   "guideSaid": "Register 1 to 32 callbacks and a compliant name.",
+   "sourceSays": "Manifest limits match, including the name exclusions.",
+   "url": "https://linear.app/developers/oauth-app-manifests",
+   "result": "right"
+  },
+  {
+   "slug": "linear",
+   "point": "Refresh rotation",
+   "guideSaid": "Each refresh starts a new 30-day lifetime.",
+   "sourceSays": "API requests alone do not extend it.",
+   "url": "https://linear.app/developers/oauth-2-0-authentication",
+   "result": "right"
+  },
+  {
+   "slug": "linear",
+   "point": "Query cap",
+   "guideSaid": "Queries above 10,000 points fail.",
+   "sourceSays": "Linear enforces this per query.",
+   "url": "https://linear.app/developers/rate-limiting",
+   "result": "right"
+  },
+  {
+   "slug": "slack",
+   "point": "Paid pilots",
+   "guideSaid": "Early pilots can pay immediately.",
+   "sourceSays": "The shortcut correctly requires intent to list. Carry that condition into onboarding.",
+   "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+   "result": "incomplete"
+  },
+  {
+   "slug": "slack",
+   "point": "Commercial routes",
+   "guideSaid": "Marketplace approval is always required for commercial apps.",
+   "sourceSays": "One standard route works, but partner agreements can authorize paid use. Free connectors to paid products also count.",
+   "url": "https://slack.com/terms-of-service/api",
+   "result": "incomplete"
+  },
+  {
+   "slug": "slack",
+   "point": "Workspace minimum",
+   "guideSaid": "Test on ten active workspaces.",
+   "sourceSays": "Submission is blocked below ten except for qualifying Discovery partners.",
+   "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+   "result": "right"
+  },
+  {
+   "slug": "slack",
+   "point": "User minimum",
+   "guideSaid": "Twenty users are a separate hard block.",
+   "sourceSays": "Slack joins the two shortfalls with and. Only the workspace block is explicit.",
+   "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+   "result": "incomplete"
+  },
+  {
+   "slug": "slack",
+   "point": "Review timing",
+   "guideSaid": "The headline gives an overall review maximum of 12 weeks.",
+   "sourceSays": "Slack gives separate feedback estimates. Business days and optional security checks preclude a fixed 84-day total.",
+   "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+   "result": "right"
+  },
+  {
+   "slug": "slack",
+   "point": "Listing fee",
+   "guideSaid": "Listing is free.",
+   "sourceSays": "There is no inclusion fee.",
+   "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+   "result": "right"
+  },
+  {
+   "slug": "slack",
+   "point": "History limits",
+   "guideSaid": "New commercial unlisted apps get one request per minute and 15 objects.",
+   "sourceSays": "Correct for new apps and new installs. Existing installs are exempt.",
+   "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+   "result": "right"
+  },
+  {
+   "slug": "slack",
+   "point": "Search access",
+   "guideSaid": "Unlisted external apps cannot use real-time search.",
+   "sourceSays": "Access is for Marketplace and internal apps.",
+   "url": "https://docs.slack.dev/apis/web-api/real-time-search-api/",
+   "result": "right"
+  },
+  {
+   "slug": "slack",
+   "point": "MCP-only apps",
+   "guideSaid": "An MCP server alone fails review.",
+   "sourceSays": "Slack requires meaningful in-app features.",
+   "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+   "result": "right"
+  },
+  {
+   "slug": "slack",
+   "point": "Advanced security review",
+   "guideSaid": "Slack may conduct extra security checks.",
+   "sourceSays": "These may also occur after publication.",
+   "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review/",
+   "result": "right"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Live keys",
+   "guideSaid": "One production gate applies even for private apps.",
+   "sourceSays": "Development keys cover only sandboxes. Live keys require approval.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/get-started/get-client-id-and-client-secret.html",
+   "result": "right"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Production details",
+   "guideSaid": "The steps go straight to the questionnaire.",
+   "sourceSays": "Intuit first requires legal and app URLs in Production App Details.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/publish-app.html",
+   "result": "incomplete"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Private access",
+   "guideSaid": "Unlisted apps can connect customers.",
+   "sourceSays": "Share the production URL directly.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/publish-app.html",
+   "result": "right"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Listing submission",
+   "guideSaid": "Submit the listing and provide testing steps in a ticket.",
+   "sourceSays": "Marketplace submission starts the review.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store.html",
+   "result": "right"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Listing duration",
+   "guideSaid": "Listing takes 21 to 66 days.",
+   "sourceSays": "Response times have separate starting points. The first email schedules a call. No overall range is given.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+   "result": "incomplete"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Annual review",
+   "guideSaid": "Listing or over 500 connections triggers annual checks.",
+   "sourceSays": "Intuit can also review more often.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/publish-app/security-requirements.html",
+   "result": "right"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Minimum tier",
+   "guideSaid": "Listing needs Silver or higher.",
+   "sourceSays": "Builder listings risk removal.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/get-started/partner-faq.html",
+   "result": "right"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Free quota reset",
+   "guideSaid": "Only upgrading restores access.",
+   "sourceSays": "Builder also resets monthly.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/get-started/partner-faq.html",
+   "result": "wrong"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Developer support",
+   "guideSaid": "Builder users can open technical tickets.",
+   "sourceSays": "Technical tickets start at Silver.",
+   "url": "https://static.developer.intuit.com/resources/Intuit_App_Partner_Program_Guide.pdf",
+   "result": "wrong"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Paid tiers",
+   "guideSaid": "Higher prices and thresholds are unknown and Silver overage is flat.",
+   "sourceSays": "US rates and minimums are public. Silver overage falls at higher volumes.",
+   "url": "https://static.developer.intuit.com/resources/Intuit_App_Partner_Program_Guide.pdf",
+   "result": "wrong"
+  },
+  {
+   "slug": "quickbooks",
+   "point": "Token lifetime",
+   "guideSaid": "All tokens have a five-year lifetime.",
+   "sourceSays": "That limit covers refresh tokens.",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/faq.html",
+   "result": "wrong"
+  },
+  {
+   "slug": "xero",
+   "point": "Upgrade timing",
+   "guideSaid": "Core supports 50 customers today with no wait.",
+   "sourceSays": "Higher plans take effect next calendar month. Allow up to 31 days for Core activation. Starter testing is immediate.",
+   "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+   "result": "wrong"
+  },
+  {
+   "slug": "xero",
+   "point": "Commercial launch",
+   "guideSaid": "Core lets anyone launch without review.",
+   "sourceSays": "The plan allows pilots. The commercial terms require certification unless Xero says otherwise.",
+   "url": "https://developer.xero.com/xero-developer-platform-commercial-terms",
+   "result": "incomplete"
+  },
+  {
+   "slug": "xero",
+   "point": "Prior permission",
+   "guideSaid": "Only technical partner checks are described.",
+   "sourceSays": "Financial services require prior clearance. Practice API applicants must email Xero.",
+   "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+   "result": "incomplete"
+  },
+  {
+   "slug": "xero",
+   "point": "Certification threshold",
+   "guideSaid": "Get ten customers on Core before applying.",
+   "sourceSays": "This also affects the premium route. Its stage omits the threshold.",
+   "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+   "result": "incomplete"
+  },
+  {
+   "slug": "xero",
+   "point": "Plan caps",
+   "guideSaid": "Starter through Advanced allow 5, 50, 1,000 and 10,000.",
+   "sourceSays": "Pricing confirms these per-app caps.",
+   "url": "https://developer.xero.com/pricing",
+   "result": "right"
+  },
+  {
+   "slug": "xero",
+   "point": "Premium route",
+   "guideSaid": "Journals, XPM and Bulk Connections have a separate gate.",
+   "sourceSays": "Advanced and both reviews are needed for multi-organisation use.",
+   "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+   "result": "right"
+  },
+  {
+   "slug": "xero",
+   "point": "Single organisation",
+   "guideSaid": "This route is for one customer or internal use.",
+   "sourceSays": "Multi-customer sales are excluded.",
+   "url": "https://developer.xero.com/xero-developer-platform-commercial-terms",
+   "result": "right"
+  },
+  {
+   "slug": "xero",
+   "point": "Tenant cap",
+   "guideSaid": "Each organisation can connect five uncertified apps.",
+   "sourceSays": "Single organisation apps count too.",
+   "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+   "result": "right"
+  },
+  {
+   "slug": "xero",
+   "point": "Daily calls",
+   "guideSaid": "Core allows 5,000 per organisation daily.",
+   "sourceSays": "API and MCP share this limit.",
+   "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+   "result": "right"
+  },
+  {
+   "slug": "xero",
+   "point": "Sign Up with Xero",
+   "guideSaid": "Sign Up is optional.",
+   "sourceSays": "Certification checkpoints confirm this.",
+   "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+   "result": "right"
+  },
+  {
+   "slug": "xero",
+   "point": "Store listing",
+   "guideSaid": "Listing is optional on Plus and Advanced.",
+   "sourceSays": "Enterprise requires it. Lower tiers cannot list.",
+   "url": "https://developer.xero.com/pricing",
+   "result": "right"
+  },
+  {
+   "slug": "xero",
+   "point": "Store cost",
+   "guideSaid": "The listing step mentions eligibility alone.",
+   "sourceSays": "Commercial billing adds a monthly fee for successful referrals.",
+   "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/faqs/",
+   "result": "incomplete"
+  },
+  {
+   "slug": "gmail",
+   "point": "CASA trigger",
+   "guideSaid": "Reading mail always requires a paid assessment.",
+   "sourceSays": "Gmail specifies server storage or transmission. Confirm local-only cases with Google given broader Cloud guidance.",
+   "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+   "result": "incomplete"
+  },
+  {
+   "slug": "gmail",
+   "point": "Brand publication",
+   "guideSaid": "Submit branding and scopes together.",
+   "sourceSays": "Publish verified branding within seven days or repeat verification. Only then request scopes.",
+   "url": "https://support.google.com/cloud/answer/15549049?hl=en",
+   "result": "wrong"
+  },
+  {
+   "slug": "gmail",
+   "point": "Agent clients",
+   "guideSaid": "Create one web client.",
+   "sourceSays": "Mixed workflows need separate client IDs and the agent designation.",
+   "url": "https://support.google.com/cloud/answer/15549257?hl=en",
+   "result": "incomplete"
+  },
+  {
+   "slug": "gmail",
+   "point": "Privacy policy",
+   "guideSaid": "Publish a verified-domain homepage.",
+   "sourceSays": "A login alone fails. The privacy link must match consent settings.",
+   "url": "https://support.google.com/cloud/answer/13464321?hl=en",
+   "result": "incomplete"
+  },
+  {
+   "slug": "gmail",
+   "point": "SMTP sending",
+   "guideSaid": "SMTP needs restricted review and migration is an option.",
+   "sourceSays": "Send-only SMTP violates minimum scope rules.",
+   "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+   "result": "incomplete"
+  },
+  {
+   "slug": "gmail",
+   "point": "Review estimates",
+   "guideSaid": "Send-only and mailbox access have different waits.",
+   "sourceSays": "Sensitive scopes take about 10 business days and restricted scopes about six weeks.",
+   "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+   "result": "right"
+  },
+  {
+   "slug": "gmail",
+   "point": "Test users",
+   "guideSaid": "Testing supports 100 listed users for seven days.",
+   "sourceSays": "Gmail grants expire seven days after consent.",
+   "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+   "result": "right"
+  },
+  {
+   "slug": "gmail",
+   "point": "Unverified cap",
+   "guideSaid": "Unverified sensitive and restricted access is capped at 100.",
+   "sourceSays": "This total is separate from test users.",
+   "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+   "result": "right"
+  },
+  {
+   "slug": "gmail",
+   "point": "Lab checks",
+   "guideSaid": "Both assurance levels use labs.",
+   "sourceSays": "The current table requires lab testing and validation for both.",
+   "url": "https://appdefensealliance.dev/casa/casa-tiering",
+   "result": "right"
+  },
+  {
+   "slug": "gmail",
+   "point": "Lab fees",
+   "guideSaid": "Independent labs negotiate fees.",
+   "sourceSays": "Google does not collect the assessment fee.",
+   "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+   "result": "right"
+  },
+  {
+   "slug": "gmail",
+   "point": "Review order",
+   "guideSaid": "Wait for Google before arranging assessment.",
+   "sourceSays": "Assessment comes last and repeats annually.",
+   "url": "https://support.google.com/cloud/answer/13465431?hl=en",
+   "result": "right"
+  },
+  {
+   "slug": "gmail",
+   "point": "External agents",
+   "guideSaid": "External agents must use Workspace MCP or gwscli starting February 2027.",
+   "sourceSays": "The rule begins February 1. Scaled billing starts April 1.",
+   "url": "https://developers.google.com/workspace/gmail/api/guides/quotas",
+   "result": "right"
+  },
+  {
+   "slug": "gmail",
+   "point": "Demo video",
+   "guideSaid": "Show full English consent and scope use.",
+   "sourceSays": "Reviewers need the requested scopes visible.",
+   "url": "https://support.google.com/cloud/answer/13464321?hl=en",
+   "result": "right"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Open products",
+   "guideSaid": "Member posting and sign-in are self-service.",
+   "sourceSays": "Open products are distinct from reviewed Page management.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "result": "right"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Page association",
+   "guideSaid": "Every developer needs a company Page and admin approval.",
+   "sourceSays": "Individual products use a default Page. Company Page requests have a 30-day approval window.",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a548360/associate-an-app-with-a-linkedin-page?lang=en",
+   "result": "incomplete"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Reading member posts",
+   "guideSaid": "Community Management unlocks reading posts generally.",
+   "sourceSays": "Organisation reads differ from closed member read access.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
+   "result": "incomplete"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Dedicated app",
+   "guideSaid": "The guide gives both routes the same app creation step.",
+   "sourceSays": "Existing or pending products block Community Management.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "result": "incomplete"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Vetting deadline",
+   "guideSaid": "Request Development access and wait.",
+   "sourceSays": "Submit the generated survey within 21 days or risk closure.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "result": "incomplete"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Incomplete requests",
+   "guideSaid": "Only the rejection workflow is explained.",
+   "sourceSays": "Insufficient Details enables Reapply with the same app.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "result": "incomplete"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Actual rejection",
+   "guideSaid": "A rejection means restarting with a new app.",
+   "sourceSays": "Both tiers require a fresh Development application after rejection.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "result": "right"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Production deadline",
+   "guideSaid": "Build within twelve months.",
+   "sourceSays": "Apply for Standard within twelve months or lose access.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
+   "result": "wrong"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Development caps",
+   "guideSaid": "Development allows 500 app and 100 member requests daily.",
+   "sourceSays": "The increased limits match.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+   "result": "right"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Off-platform feeds",
+   "guideSaid": "The guide lists storage limits but leaves feed use open.",
+   "sourceSays": "Community Management data cannot power a social feed.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases?view=li-lms-2026-11",
+   "result": "incomplete"
+  },
+  {
+   "slug": "linkedin",
+   "point": "API costs",
+   "guideSaid": "The API is free and incremental access fees are prohibited.",
+   "sourceSays": "LinkedIn reserves the right to charge later.",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "result": "right"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Review recording",
+   "guideSaid": "Standard requires a downloadable high-resolution demo.",
+   "sourceSays": "Cover each requested use case.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "result": "right"
+  },
+  {
+   "slug": "linkedin",
+   "point": "Eligibility",
+   "guideSaid": "Community Management requires a business use and legal entity.",
+   "sourceSays": "A verified business email is also needed.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "result": "right"
+  }
+ ]
+}
