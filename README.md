@@ -2,6 +2,8 @@
 
 How long until your users can connect it?
 
+**Try it: https://scopeout-two.vercel.app**
+
 If you build AI agents, your users have to connect their own Gmail, Slack or QuickBooks. That means registering an OAuth app with each provider, and often waiting for approval. Scopeout tells you what that takes for a given app: the work, the waiting, what a coding agent can do for you, and where you have to take over.
 
 Six guides are ready to read. Type any other app and agents research it while you watch, usually in three to four minutes.
@@ -33,6 +35,10 @@ pnpm generate Notion   # write a library guide from the command line
 
 Progress is saved as it happens, so you can close the tab and come back to the same link.
 
+### Put it online
+
+It runs on Vercel with any Postgres. Set `DATABASE_URL`, `GEMINI_API_KEY` and `TINYFISH_API_KEY`. Tables are created on first use. A new guide needs up to 300 seconds of function time, which the free plan allows.
+
 ## Key decisions
 
 - **"How long?" has more than one answer.** It depends on who needs to connect (you, testers, any customer, a marketplace) and what your agent needs to do. Sending Gmail and reading Gmail are different approvals. You pick both, and the time and steps change.
@@ -62,7 +68,7 @@ The six library guides were checked twice by a model from another company, again
 
 What this means for a guide made live: its quotes are real, but it can still miss a condition. The site says so on every guide that has not had this check. The full record is on the "How we check" page and in `research/audit`.
 
-**Apps tried live with nothing prepared.** Notion, TikTok, HubSpot, Zoho, Figma, WhatsApp, Mercury, Calendly and Airtable (typed as "Airtabel") each finished in two and a half to a little over four minutes. "Hacker News" ended with a note that it has no OAuth apps, and a made-up name ended as not found. We read these for sense but did not audit them.
+**Apps tried live with nothing prepared.** Notion, TikTok, HubSpot, Zoho, Figma, WhatsApp, Mercury, Calendly and Airtable (typed as "Airtabel") each finished in two and a half to a little over four minutes on a laptop. Dropbox took just over three on the live site. "Hacker News" ended with a note that it has no OAuth apps, and a made-up name ended as not found. We read these for sense but did not audit them.
 
 ## Limitations
 
