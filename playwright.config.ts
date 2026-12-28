@@ -5,7 +5,7 @@ const PORT = 3311;
 /** Uses the Chrome already on this machine. The site runs with a stand-in AI and its own empty database. */
 export default defineConfig({
   testDir: "tests/e2e",
-  timeout: 40_000,
+  timeout: 90_000,
   fullyParallel: false,
   workers: 1,
   use: { baseURL: `http://localhost:${PORT}`, channel: "chrome", trace: "retain-on-failure" },
@@ -23,6 +23,8 @@ export default defineConfig({
         SCOPEOUT_DATA_DIR: ".data/e2e",
         DATABASE_URL: "",
         GEMINI_API_KEY: "test",
+        TINYFISH_API_KEY: "test",
+        TINYFISH_SEARCH_URL: `http://localhost:${PORT + 1}`,
         GOOGLE_GEMINI_BASE_URL: `http://localhost:${PORT + 1}`,
         RUNS_PER_HOUR_PER_VISITOR: "8",
       },

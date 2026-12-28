@@ -175,7 +175,7 @@ function Clock({ from }: { from: string }) {
   const s = now === null ? 0 : Math.max(0, Math.round((now - Date.parse(from)) / 1000));
   return (
     <p className="small soft">
-      <span role="timer" aria-live="off">{Math.floor(s / 60)}:{String(s % 60).padStart(2, "0")}</span> so far. {s > 270 ? "Taking longer than usual." : "Most guides take two to four minutes."}
+      <span role="timer" aria-live="off">{Math.floor(s / 60)}:{String(s % 60).padStart(2, "0")}</span> so far. {s > 270 ? "Taking longer than usual." : "Most guides take three to four minutes."}
     </p>
   );
 }

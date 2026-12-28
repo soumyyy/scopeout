@@ -36,7 +36,7 @@ export function checkQuote(quote: string, page: string): QuoteCheck {
   const q = normalize(quote);
   // Chinese, Japanese and Thai do not put spaces between words, so those are measured in letters.
   const letters = q.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu)?.length ?? 0;
-  if (q.split(" ").length < 4 && letters < 8) return { ok: false, reason: "Quote is too short. Copy a full phrase of at least four words." };
+  if (q.split(" ").length < 4 && letters < 8 && !NAME.test(quote.trim())) return { ok: false, reason: "Quote is too short. Copy a full phrase of at least four words." };
   if (q.length > 900) return { ok: false, reason: "Quote is too long. Copy only the sentence that proves the claim." };
   if (/\.\.\.|…/.test(quote) && !normalize(page).includes(q)) {
     return { ok: false, reason: "Do not shorten quotes with an ellipsis. Copy one continuous passage." };
@@ -44,6 +44,16 @@ export function checkQuote(quote: string, page: string): QuoteCheck {
   return appears(q, normalize(page))
     ? { ok: true }
     : { ok: false, reason: "That wording is not on the page. Copy it exactly, or drop the claim." };
+}
+
+/** A permission name such as "data.records:read" is worth quoting by itself. */
+const NAME = /^[`"']?[a-z][\w.-]*[:_][\w.:*-]+[`"']?$/i;
+
+/** Permission names a claim uses that its quotes do not contain. */
+export function unquotedNames(claim: string, quotes: string[]): string[] {
+  const source = quotes.join(" ").toLowerCase().replace(/\\/g, "");
+  const names = claim.replace(/https?:\/\/\S+/g, " ").match(/(?<![\w.])[a-z][\w.-]*[:_][a-z][\w.:-]*\w/gi) ?? [];
+  return [...new Set(names)].filter((n) => !source.includes(n.toLowerCase()));
 }
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];

@@ -7,6 +7,7 @@ import { inCatalog } from "./catalog";
 import { db, json, transaction } from "./db";
 import { getGuide, saveGuide } from "./guides";
 import { slugify, type Correction, type Guide } from "./schema";
+import { hasSearchKey } from "./web";
 
 export type RunStage = "start" | "research" | "write" | "check" | "done";
 export type RunEvent =
@@ -84,7 +85,7 @@ export async function startRun(input: string, opts: { visitor: string; again: bo
   const same = await active();
   if (same) return { run: same, created: false };
 
-  if (!hasModelKey()) {
+  if (!hasModelKey() || !hasSearchKey()) {
     throw new RunRefused("Live guides are not switched on here yet. The guides in the library still work.", 503);
   }
   const id = randomBytes(9).toString("base64url");

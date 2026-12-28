@@ -65,7 +65,7 @@ const ReviewSchema = z.object({
     z.object({
       ref: z.string().describe("The ref of the item, copied exactly"),
       problem: z.enum(["overstated", "unsupported", "contradicted", "wrong_source"]),
-      reason: z.string().describe("Under 25 words, for a developer to read"),
+      reason: z.string().describe("Under 25 words, for a developer to read. Say what the source says. Never mention ids such as E3."),
       fixes: z.array(
         z.object({
           field: z.string().describe("The name of one field of that item"),

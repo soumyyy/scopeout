@@ -120,7 +120,7 @@ button { cursor: pointer; }
 .after-sign p { color: var(--muted); }
 
 .pickers { display: grid; gap: 0.9rem; }
-.pickers legend { min-width: 13.2rem; }
+.pickers legend { float: none; margin-bottom: 0.4rem; }
 .sign .about { clear: both; padding-top: 0.9rem; max-width: 46rem; }
 
 /* Guide */
@@ -193,6 +193,7 @@ button { cursor: pointer; }
 .facts-list > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.25rem 1rem; padding-block: 0.7rem; border-top: 1px solid var(--line); }
 .facts-list > div:first-child { border-top: 0; }
 .facts-list dt { font-weight: 600; }
+.facts-list dt svg { width: 0.95rem; height: 0.95rem; flex: none; }
 .facts-list dd { overflow-wrap: anywhere; }
 
 /* Evidence */

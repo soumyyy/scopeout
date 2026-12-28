@@ -1,4 +1,4 @@
-// Stands in for the Gemini API so tests are free and repeatable. The site itself has no test mode:
+// Stands in for the Gemini API and the search service so tests are free and repeatable. The site itself has no test mode:
 // it is only told to use this address. Pages are still read from the real web (one very stable one).
 import { createServer } from "node:http";
 
@@ -28,7 +28,7 @@ function research(body) {
           f("review_time", "Codes last at most 10 minutes", "A maximum authorization code lifetime of 10 minutes is"),
           f("commercial_use", "This line is invented", "Every client may be sold to anyone at any time"),
           f("commercial_use", "Codes live for 45 minutes", "A maximum authorization code lifetime of 10 minutes is"),
-          f("scopes_open", "Use docs:read and docs:write", "The value of the scope parameter is expressed as a list of"),
+          f("scopes_open", "A scope is a list of strings", "The value of the scope parameter is expressed as a list of"),
         ],
       }),
       use("check_oauth", { authorize_url: "", token_url: "", console_url: "", issuer_url: "" }),
@@ -61,10 +61,10 @@ const REVIEW = { issues: [{ ref: "catches.0", problem: "contradicted", reason: "
 createServer(async (req, res) => {
   let raw = "";
   for await (const chunk of req) raw += chunk;
-  if (req.method === "GET") return res.end("ok");
+  // Doubles as the search service, which finds nothing.
+  if (req.method === "GET") return void res.writeHead(200, { "content-type": "application/json" }).end('{"results":[]}');
   const body = JSON.parse(raw);
   const system = body.system_instruction ?? "";
-  if (/outage/i.test(raw) && !system) return void res.writeHead(400, { "content-type": "application/json" }).end('{"error":{"message":"stub outage"}}');
   if (/developer typed: \\*"Outage/i.test(raw)) return void res.writeHead(400, { "content-type": "application/json" }).end('{"error":{"message":"stub outage"}}');
   if (body.response_format) {
     const text = JSON.stringify(system.startsWith("You check") ? REVIEW : DRAFT);
@@ -77,7 +77,7 @@ createServer(async (req, res) => {
     send({ event_type: "interaction.completed", interaction: { id: "x", status: "completed", usage: {} } });
     return void res.end("data: [DONE]\n\n");
   }
-  const steps = body.tools?.some((t) => t.type === "google_search") ? [say("No links.")] : research(body);
+  const steps = research(body);
   await new Promise((r) => setTimeout(r, 400));
   res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ id: "x", object: "interaction", status: steps.some((s) => s.type === "function_call") ? "requires_action" : "completed", steps, usage: {} }));
 }).listen(3312);

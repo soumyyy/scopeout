@@ -1,29 +1,25 @@
 import { NodeHtmlMarkdown } from "node-html-markdown";
-import { findPages } from "./agent/model";
 import { publicHttpsUrl, safeRequest } from "./net";
 
 export type SearchHit = { title: string; url: string; snippet: string };
 export type Page = { url: string; title: string; text: string };
 
-const REDIRECTOR = "vertexaisearch.cloud.google.com";
-
-/** Google returns its own redirect links, so each one is resolved to the real page address. */
-async function realUrl(raw: string): Promise<string | null> {
-  const url = publicHttpsUrl(raw);
-  if (!url) return null;
-  if (url.hostname !== REDIRECTOR) return url.href;
-  const res = await safeRequest(url.href, { timeoutMs: 6000 }).catch(() => null);
-  return res?.location ? (publicHttpsUrl(res.location)?.href ?? null) : null;
-}
+const SEARCH = process.env.TINYFISH_SEARCH_URL || "https://api.search.tinyfish.ai";
+export const hasSearchKey = () => !!process.env.TINYFISH_API_KEY;
 
 export async function search(query: string): Promise<SearchHit[]> {
-  const found = await findPages(query);
-  const hits = await Promise.all(found.map(async (f) => ({ ...f, url: await realUrl(f.url) })));
-  const unique = new Map<string, SearchHit>();
-  for (const h of hits) {
-    if (h.url && !unique.has(h.url)) unique.set(h.url, { title: h.title, url: h.url, snippet: h.snippet });
-  }
-  return [...unique.values()].slice(0, 10);
+  const res = await fetch(`${SEARCH}?${new URLSearchParams({ query })}`, {
+    headers: { "X-API-Key": process.env.TINYFISH_API_KEY ?? "" },
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok) throw new Error(res.status === 429 ? "Search is at its limit. Read pages you can name instead." : `Search failed (HTTP ${res.status}).`);
+  const { results = [] } = (await res.json()) as { results?: { title?: string; url?: string; snippet?: string }[] };
+  return results
+    .flatMap((r) => {
+      const url = publicHttpsUrl(r.url ?? "")?.href;
+      return url ? [{ title: r.title ?? "", url, snippet: (r.snippet ?? "").slice(0, 260) }] : [];
+    })
+    .slice(0, 10);
 }
 
 const markdown = new NodeHtmlMarkdown({ ignore: ["script", "style", "noscript", "svg", "nav", "footer", "iframe", "template"] });

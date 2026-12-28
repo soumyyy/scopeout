@@ -143,7 +143,7 @@ export function SearchBox({ ready, initial = "", label }: { ready: Ready[]; init
       </div>
       {error
         ? <p className="error" id={`${id}-err`} role="alert">{error}</p>
-        : <p className="hint" id={`${id}-hint`}>If we have no guide yet, agents research the app while you watch. That takes two to four minutes.</p>}
+        : <p className="hint" id={`${id}-hint`}>If we have no guide yet, agents research the app while you watch. That usually takes three to four minutes.</p>}
     </form>
   );
 }

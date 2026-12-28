@@ -37,7 +37,7 @@ Write for a developer who has never done this with this provider:
 - Every number the reader will plan around goes in the text exactly as the quote gives it.
 - if_stuck is only for a blocker the findings mention or one that is plainly likely. Otherwise leave it empty.
 - catches are the surprises that cost people days. Put the worst first.
-- scopes: the 4 to 10 that agent builders most often want, with what each one triggers. Lead with the ones a reader would use, not the ones that are banned. Use only scope names that appear in the findings.
+- scopes: the 4 to 10 that agent builders most often want, with what each one triggers. Lead with the ones a reader would use, not the ones that are banned. Use only scope names that appear in a quote, spelled the same way.
 - Do not repeat a requirement as a catch, or a catch as an unknown.
 - The support email is short, polite and specific, asking the questions in unknowns. Put a blank line between paragraphs and one question per line.
 

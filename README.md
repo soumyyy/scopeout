@@ -4,7 +4,7 @@ How long until your users can connect it?
 
 If you build AI agents, your users have to connect their own Gmail, Slack or QuickBooks. That means registering an OAuth app with each provider, and often waiting for approval. Scopeout tells you what that takes for a given app: the work, the waiting, what a coding agent can do for you, and where you have to take over.
 
-Six guides are ready to read. Type any other app and agents research it while you watch, usually in two to four minutes.
+Six guides are ready to read. Type any other app and agents research it while you watch, usually in three to four minutes.
 
 ## Run it
 
@@ -12,7 +12,7 @@ You need Node 22 or later, and pnpm.
 
 ```sh
 pnpm install
-cp .env.example .env.local   # add GEMINI_API_KEY to research new apps
+cp .env.example .env.local   # add GEMINI_API_KEY and TINYFISH_API_KEY to research new apps
 pnpm dev
 ```
 
@@ -62,7 +62,7 @@ The six library guides were checked twice by a model from another company, again
 
 What this means for a guide made live: its quotes are real, but it can still miss a condition. The site says so on every guide that has not had this check. The full record is on the "How we check" page and in `research/audit`.
 
-Apps outside the library that were tried live, with nothing prepared: LIVE_PLACEHOLDER
+**Apps tried live with nothing prepared.** Notion, TikTok, HubSpot, Zoho, Figma, WhatsApp, Mercury, Calendly and Airtable (typed as "Airtabel") each finished in two and a half to a little over four minutes. "Hacker News" ended with a note that it has no OAuth apps, and a made-up name ended as not found. We read these for sense but did not audit them.
 
 ## Limitations
 
@@ -71,7 +71,7 @@ Apps outside the library that were tried live, with nothing prepared: LIVE_PLACE
 - An exact quote proves the provider wrote it, not that it is still true. Providers leave old help pages up.
 - "The provider's own site" is judged by domain, which the researcher names. A provider that hosts documents elsewhere can be labelled an outside source.
 - Some documentation needs a sign-in or blocks automated reading. The guide lists what it could not confirm.
-- Searching uses Google Search through Gemini, only to find addresses. Pages that need a browser are read through r.jina.ai, or TinyFish if a key is set.
+- Search and pages that need a browser go through TinyFish, with r.jina.ai as a second try for pages. Gemini's built-in Google Search would have saved a key, but its terms do not allow using its links to pick pages to read.
 - New guides cost money, so there is a limit per visitor and per day.
 
 ## Where things are

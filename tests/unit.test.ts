@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { describeAuthorize, describeConsole, describeDiscovery, describeToken } from "@/lib/checks";
 import { stableSlug } from "@/lib/agent/research";
 import { isPublicAddress, publicHttpsUrl, safeRequest } from "@/lib/net";
-import { checkQuote, unquotedNumbers } from "@/lib/quote";
+import { checkQuote, unquotedNames, unquotedNumbers } from "@/lib/quote";
 import { trustOf, type Evidence } from "@/lib/schema";
 import { daysText, totalFor, workText } from "@/lib/time";
 import { applyIssues, tidy } from "@/lib/agent/review";
@@ -26,6 +26,15 @@ describe("quotes", () => {
   });
   it("accepts languages without spaces between words", () => {
     expect(checkQuote("应用审核需要五个工作日", "提交后，应用审核需要五个工作日。").ok).toBe(true);
+  });
+});
+
+describe("permission names in claims", () => {
+  it("must come from the quotes, and can be quoted alone", () => {
+    expect(unquotedNames("Use data.records:read and data.records:write", ["`data.records:read` See the data in records"])).toEqual(["data.records:write"]);
+    expect(unquotedNames("Send people to https://a.b/c_d:e with chat:write", ["chat:write"])).toEqual([]);
+    expect(checkQuote("data.records:write", "Scopes: `data.records:write` lets you edit").ok).toBe(true);
+    expect(checkQuote("records:write", "Scopes: `data.records:writer`").ok).toBe(false);
   });
 });
 

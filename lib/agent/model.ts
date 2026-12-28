@@ -166,36 +166,3 @@ export async function generate<T>(opts: {
   }
   throw new ModelError("other", `The answer came back incomplete (${problem})`);
 }
-
-/** Google Search through a small fast model. It only finds addresses; nothing it says is used as evidence. */
-const SEARCH_MODEL = process.env.SCOPEOUT_SEARCH_MODEL || "gemini-3.5-flash-lite";
-
-export async function findPages(query: string): Promise<{ title: string; url: string; snippet: string }[]> {
-  const reply = await call(Date.now() + 30_000, (options) =>
-    ai().interactions.create(
-      {
-        model: SEARCH_MODEL,
-        store: false,
-        generation_config: { thinking_level: "minimal", max_output_tokens: 2000 },
-        tools: [{ type: "google_search" }],
-        input: `Search Google for: ${query}\nThen list the 8 most useful pages you found, the provider's own developer documentation first. One line per page saying what it covers.`,
-      },
-      options,
-    ),
-  );
-  const hits: { title: string; url: string; snippet: string }[] = [];
-  for (const step of reply.steps ?? []) {
-    if (step.type !== "model_output") continue;
-    for (const part of step.content ?? []) {
-      if (part.type !== "text") continue;
-      const bytes = Buffer.from(part.text);
-      for (const a of part.annotations ?? []) {
-        if (a.type !== "url_citation" || !a.url) continue;
-        // Offsets count bytes, not characters.
-        const snippet = bytes.subarray(a.start_index ?? 0, a.end_index ?? 0).toString("utf8").replace(/\(?https?:\/\/\S+/g, "").trim();
-        hits.push({ title: a.title ?? "", url: a.url, snippet: snippet.slice(0, 260) });
-      }
-    }
-  }
-  return hits;
-}

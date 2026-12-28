@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isCatalogApp } from "../catalog";
 import { runChecks } from "../checks";
 import { publicHttpsUrl } from "../net";
-import { checkQuote, unquotedNumbers } from "../quote";
+import { checkQuote, unquotedNames, unquotedNumbers } from "../quote";
 import { slugify, type App, type Evidence, type PageEvidence, type TestEvidence } from "../schema";
 import { readPages, search, type Page } from "../web";
 import { Conversation, ModelError, type Tool, type ToolCall, type Usage } from "./model";
@@ -41,7 +41,7 @@ const Record_ = z.object({
     z.object({
       topic: z.enum(TOPICS),
       claim: z.string().describe("One plain sentence a developer can act on. Only what the quotes prove."),
-      quotes: z.array(z.string()).describe("1 to 3 passages from the same page, each copied word for word, 4 to 60 words. Together they must prove every part of the claim."),
+      quotes: z.array(z.string()).describe("1 to 8 passages from the same page, each copied word for word, 4 to 60 words. A permission name may be quoted by itself. Together they must prove every part of the claim."),
       url: z.string().describe("The page the quote is from"),
     }),
   ),
@@ -97,7 +97,7 @@ How to work:
 - First call identify_app. If the input is a website, trust the website over the name. If one brand has several products with separate OAuth setups and the input does not say which, use the main one and mention the others in your closing note.
 - Work in few, wide steps: several searches at once, then several pages at once.
 - Read the provider's own pages. Use outside sources only for what the provider does not say, such as real waiting times.
-- Record findings as you go, 12 to 25 in total. One fact each. The quotes must prove the whole claim by themselves: every number, date and condition in the claim must be in a quote. If a page says it in two places, give both passages.
+- Record findings as you go, 12 to 25 in total. One fact each. The quotes must prove the whole claim by themselves: every number, date, permission name and condition in the claim must be in a quote. If a page says it in several places, give each passage.
 - If a finding is refused, fix the quote, add the missing passage, or make the claim smaller.
 - Where two official pages disagree, record both.
 - When approval depends on another body, such as a security assessor or certification scheme, read that body's current page too. Help pages often describe an older version.
@@ -152,7 +152,7 @@ function refusal(claim: string, quotes: string[], page: Page | undefined): strin
     const result = checkQuote(q, page.text);
     if (!result.ok) return result.reason;
   }
-  const missing = unquotedNumbers(claim, quotes, `${page.title} ${page.url}`);
+  const missing = [...unquotedNumbers(claim, quotes, `${page.title} ${page.url}`), ...unquotedNames(claim, quotes)];
   return missing.length ? `The claim says ${missing.join(" and ")} but the quotes do not. Add the passage that does, or leave it out.` : "";
 }
 
@@ -227,7 +227,7 @@ export async function research(opts: {
         if (!app) return "Call identify_app first.";
         const lines: string[] = [];
         for (const f of Record_.parse(raw).findings) {
-          const quotes = f.quotes.map((q) => q.trim()).filter(Boolean).slice(0, 3);
+          const quotes = f.quotes.map((q) => q.trim()).filter(Boolean).slice(0, 8);
           const holds = (p: Page) => quotes.length > 0 && quotes.every((q) => checkQuote(q, p.text).ok);
           const page = pages.get(pageKey(f.url)) ?? [...pages.values()].find(holds);
           const reason = refusal(f.claim, quotes, page);
