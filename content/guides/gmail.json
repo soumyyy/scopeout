@@ -956,7 +956,7 @@
    "where": "The short answer",
    "before": "You can connect your own account and up to 100 test users right away, though test refresh tokens expire every 7 days. Reaching paying customers with read or modify scopes requires Restricted Scope Verification (estimated 6 weeks) and an annual CASA lab assessment. Start by verifying your domain in Google Search Console and preparing your homepage, privacy policy, and English demo video.",
    "after": "You can connect your own account and up to 100 test users right away, though test refresh tokens expire every 7 days. Reaching paying customers with read or modify scopes requires Restricted Scope Verification (estimated 6 weeks) and an annual CASA lab assessment. Start by verifying your domain in Google Search Console and preparing your homepage and English demo video.",
-   "reason": "No quote mentions a privacy policy requirement; E11 only requires a hosted homepage on your verified domain."
+   "reason": "No quote mentions a privacy policy requirement; the source only requires a hosted homepage on your verified domain."
   },
   {
    "where": "Google Cloud project with Gmail API enabled",
@@ -968,19 +968,19 @@
    "where": "Hosted homepage and privacy policy",
    "before": "Hosted homepage and privacy policy Your app homepage and privacy policy must be hosted on the verified domain you own.",
    "after": "Hosted homepage on a verified domain Your app homepage must be hosted on the verified domain you own.",
-   "reason": "E11 only requires your homepage to be hosted on your verified domain, not a privacy policy."
+   "reason": "The source only requires your homepage to be hosted on your verified domain, not a privacy policy."
   },
   {
    "where": "Publish your homepage and privacy policy",
    "before": "Publish your homepage and privacy policy Deploy a public homepage and privacy policy on your verified domain explaining how your agent accesses and handles Gmail data under Google's Limited Use policy.",
    "after": "Publish your homepage on your verified domain Deploy your app homepage on your verified domain and ensure your agent handles Gmail data in compliance with Google's Limited Use policy.",
-   "reason": "E11 only requires hosting your homepage on your verified domain; no quote requires a privacy policy there."
+   "reason": "The source only requires hosting your homepage on your verified domain; no quote requires a privacy policy there."
   },
   {
    "where": "IMAP and SMTP trigger restricted scope review and fail minimum scope checks",
    "before": "IMAP and SMTP trigger restricted scope review and fail minimum scope checks Using IMAP or SMTP requires the broad https://mail.google.com/ scope, which triggers restricted scope verification and violates Google's minimum scope policy unless you need immediate permanent deletion bypassing Trash. Send-only apps must migrate off SMTP to gmail.send.",
    "after": "IMAP and SMTP trigger restricted scope review Using IMAP or SMTP requires the broad https://mail.google.com/ scope, which triggers restricted scope verification for Google's determination. To use the Gmail API for sending instead, migrate off SMTP to the sensitive gmail.send scope.",
-   "reason": "E9 says IMAP and SMTP require restricted scope verification for a determination, not that IMAP fails minimum scope checks."
+   "reason": "The source says IMAP and SMTP require restricted scope verification for a determination, not that IMAP fails minimum scope checks."
   },
   {
    "where": "CASA trigger",

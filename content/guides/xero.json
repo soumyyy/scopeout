@@ -1100,7 +1100,7 @@
    "where": "New Custom Connection apps are no longer available",
    "before": "New Custom Connection apps are no longer available Since 1 December 2026, you can no longer create new Custom Connection apps or buy Custom Connection subscriptions. Existing ones keep working until September 2027.",
    "after": "New Custom Connection apps end on 1 December 2026 From 1 December 2026, you can no longer create new Custom Connection apps or buy Custom Connection subscriptions. Existing ones keep working until September 2027.",
-   "reason": "E4 says Custom Connections end from 1 December 2026, not that they are already unavailable."
+   "reason": "The source says Custom Connections end from 1 December 2026, not that they are already unavailable."
   },
   {
    "where": "bankfeedsv2",

@@ -860,19 +860,19 @@
    "where": "HTTPS redirect URI",
    "before": "Production redirect URIs must begin with https and cannot use IP addresses or query parameters. Pass dynamic values in the state parameter instead.",
    "after": "Production redirect URIs must begin with https and cannot use IP addresses.",
-   "reason": "E15 prohibits non-HTTPS URIs and IP addresses in production, but does not say redirect URIs cannot use query parameters."
+   "reason": "The source prohibits non-HTTPS URIs and IP addresses in production, but does not say redirect URIs cannot use query parameters."
   },
   {
    "where": "Configure production redirect URIs and switch to live keys",
    "before": "Once the questionnaire is approved, copy your Production Client ID and Client Secret, register your HTTPS production redirect URI (no IP addresses or query parameters), and deploy them to your production environment.",
    "after": "Once the questionnaire is approved, copy your Production Client ID and Client Secret, register your HTTPS production redirect URI (no IP addresses), and deploy them to your production environment.",
-   "reason": "E15 prohibits non-HTTPS URIs and IP addresses in production, but does not mention banning query parameters."
+   "reason": "The source prohibits non-HTTPS URIs and IP addresses in production, but does not mention banning query parameters."
   },
   {
    "where": "OAuth settings",
    "before": "Redirect rules: Production redirect URIs must begin with https and cannot use IP addresses or query parameters (pass dynamic values in state). Localhost without HTTPS is allowed for sandbox only.",
    "after": "Redirect rules: Production redirect URIs must begin with https and cannot use IP addresses. Localhost without HTTPS is allowed for sandbox only.",
-   "reason": "E15 prohibits non-HTTPS URIs and IP addresses in production, but does not say redirect URIs cannot use query parameters."
+   "reason": "The source prohibits non-HTTPS URIs and IP addresses in production, but does not say redirect URIs cannot use query parameters."
   },
   {
    "where": "Production details",
