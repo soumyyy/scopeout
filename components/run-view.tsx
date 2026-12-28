@@ -23,6 +23,9 @@ function merge(a: Run, b: Run): Run {
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
 
+/** The words that matter in a search, without the operators the agent adds for the search engine. */
+const words = (q: string) => q.replace(/\bsite:\S+/g, "").replace(/\bOR\b|["()]/g, " ").replace(/\s+/g, " ").trim() || q;
+
 function doing(run: Run): string {
   if (run.status === "done") return "Done. Opening the guide.";
   if (run.stage === "write") return "Writing the guide from what was found.";
@@ -31,7 +34,7 @@ function doing(run: Run): string {
   if (!last) return "Starting with a web search.";
   switch (last.type) {
     case "app": return `Found it: ${last.data.name}, ${last.data.about.charAt(0).toLowerCase()}${last.data.about.slice(1)}.`;
-    case "search": return `Searched for “${last.data.query.replace(/\bsite:\S+\s*(OR\s*)?/g, "").trim() || last.data.query}”.`;
+    case "search": return `Searched for “${words(last.data.query)}”.`;
     case "read": return last.data.pages.length
       ? `Read ${last.data.pages.length} ${last.data.pages.length === 1 ? "page" : "pages"} on ${[...new Set(last.data.pages.map((p) => host(p.url)))].join(", ")}.`
       : "Some pages would not load. Trying others.";
@@ -89,6 +92,8 @@ export function RunView({ first, ready }: { first: Run; ready: { slug: string; n
 
   const at = run.status === "done" ? 3 : Math.max(0, PHASES.findIndex((p) => p.id === run.stage));
   const found = run.events.filter((e): e is StoredEvent & { type: "found" | "test" } => e.type === "found" || e.type === "test").reverse();
+  const pages = [...new Map(run.events.flatMap((e) => (e.type === "read" ? e.data.pages : [])).map((p) => [p.url, p])).values()].reverse();
+  const searches = run.events.flatMap((e) => (e.type === "search" ? [words(e.data.query)] : [])).reverse();
   const refused = run.events.filter((e) => e.type === "rejected");
   const draft = run.draft as Partial<Draft> | null;
 
@@ -123,6 +128,16 @@ export function RunView({ first, ready }: { first: Run; ready: { slug: string; n
               )}
             </section>
           )}
+          {!found.length && searches.length > 0 && (
+            <section className="sec" aria-labelledby="looking-h">
+              <h2 id="looking-h">{pages.length ? "Reading" : "Searching"}</h2>
+              <ul className="found">
+                {pages.length
+                  ? pages.map((p) => <li key={p.url} className="fresh"><a href={p.url} target="_blank" rel="noreferrer">{p.title || p.url}</a> <span className="muted small">{host(p.url)}</span></li>)
+                  : searches.map((q, i) => <li key={`${q}-${searches.length - i}`} className="fresh">{q}</li>)}
+              </ul>
+            </section>
+          )}
           <section className="sec" aria-labelledby="found-h">
             <h2 id="found-h">{found.length ? `Found so far: ${found.length}` : "Findings"}</h2>
             <p className="intro">{found.length ? "Newest first. Each quote was matched against the page before it was saved." : "Findings appear here with their quotes, usually within a minute."}</p>
@@ -141,6 +156,12 @@ export function RunView({ first, ready }: { first: Run; ready: { slug: string; n
             <p className="small muted" style={{ marginBottom: "0.7rem" }}>The agents keep working. Come back with this link.</p>
             <Copy label="Copy link" text={() => window.location.href} />
           </div>
+          {found.length > 0 && pages.length > 0 && (
+            <details className="more small">
+              <summary><span>{pages.length} pages read</span></summary>
+              <ul className="proof-body">{pages.map((p) => <li key={p.url}><a href={p.url} target="_blank" rel="noreferrer">{p.title || p.url}</a></li>)}</ul>
+            </details>
+          )}
           {refused.length > 0 && (
             <details className="more small">
               <summary><span>{refused.length} thrown out</span></summary>
